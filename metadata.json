@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix No.1 Tour \u0026 Travels",
+  "description": "Your Journey, Our Care — Curated All-India domestic travel discovery and enquiry platform headquartered in Ranchi, Jharkhand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
