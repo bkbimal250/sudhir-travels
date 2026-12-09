@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, MapPin, Menu, Phone } from 'lucide-react';
@@ -16,7 +17,6 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '@/components/ui/drawer';
-import { BrandLogo } from '@/components/shared/BrandLogo';
 import { EnquiryDrawer } from '@/features/enquiry/EnquiryDrawer';
 
 export function SiteHeader() {
@@ -93,9 +93,21 @@ export function SiteHeader() {
         </div>
 
         {/* Main White Navigation Row */}
-        <div className="relative mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 bg-card">
-          <Link href="/" className="shrink-0">
-            <BrandLogo />
+        <div className="relative mx-auto flex h-16 sm:h-[72px] lg:h-[78px] max-w-[1380px] items-center justify-between gap-3 xl:gap-4 px-4 sm:px-6 lg:px-8 bg-card">
+          <Link
+            href="/"
+            aria-label={`${BRAND.name} — Return to homepage`}
+            className="inline-flex items-center shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <Image
+              src="/assets/aistudio/No.1_Tour___Travels_Logo_23c53aad.png"
+              alt="No.1 Tour & Travels — Explore India, Discover Heritage, Travel Beyond"
+              width={2152}
+              height={731}
+              priority
+              sizes="(max-width: 639px) 172px, (max-width: 1023px) 196px, (max-width: 1535px) 220px, 236px"
+              className="w-[172px] sm:w-[196px] lg:w-[220px] 2xl:w-[236px] h-auto object-contain"
+            />
           </Link>
 
           <nav
@@ -266,9 +278,22 @@ export function SiteHeader() {
       <Drawer open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <DrawerContent side="left" className="w-[calc(100vw-2rem)] sm:max-w-sm bg-card">
           <DrawerHeader>
-            <DrawerTitle>
-              <BrandLogo showTagline />
-            </DrawerTitle>
+            <DrawerTitle className="sr-only">{BRAND.name}</DrawerTitle>
+            <Link
+              href="/"
+              aria-label={`${BRAND.name} — Return to homepage`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center shrink-0 w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Image
+                src="/assets/aistudio/No.1_Tour___Travels_Logo_23c53aad.png"
+                alt="No.1 Tour & Travels — Explore India, Discover Heritage, Travel Beyond"
+                width={2152}
+                height={731}
+                sizes="(max-width: 639px) 176px, 196px"
+                className="w-[176px] sm:w-[196px] h-auto object-contain"
+              />
+            </Link>
             <DrawerDescription className="sr-only">
               Browse domestic India tours, destination guides, and enquiry tools.
             </DrawerDescription>

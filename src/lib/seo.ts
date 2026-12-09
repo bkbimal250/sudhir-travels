@@ -35,6 +35,7 @@ export function buildTravelAgencySchema() {
     description:
       'All-India domestic tour operator headquartered in Ranchi, Jharkhand under MSR management. Curating Char Dham Yatra, Rajasthan heritage tours, Kashmir holidays, spiritual pilgrimages, and customized Indian packages.',
     url: siteUrl,
+    logo: buildAbsoluteUrl('/assets/aistudio/No.1_India_Tour___Travels_Logo_21e9cae7.png'),
     telephone: BRAND.contact.phoneRaw,
     slogan: BRAND.tagline,
     knowsAbout: [

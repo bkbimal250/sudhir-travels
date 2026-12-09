@@ -55,6 +55,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: '/assets/aistudio/No.1_India_Tour___Travels_Logo_21e9cae7.png',
+    apple: '/assets/aistudio/No.1_India_Tour___Travels_Logo_21e9cae7.png',
+  },
   openGraph: {
     title: `${BRAND.name} | Domestic Tour Packages from Ranchi`,
     description:

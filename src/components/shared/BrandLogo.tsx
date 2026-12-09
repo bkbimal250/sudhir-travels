@@ -1,5 +1,9 @@
+import Image from 'next/image';
 import { BRAND } from '@/data/brand';
 import { cn } from '@/lib/cn';
+
+export const BRAND_LOGO_PATH =
+  '/assets/aistudio/No.1_India_Tour___Travels_Logo_21e9cae7.png';
 
 interface BrandLogoProps {
   inverted?: boolean;
@@ -13,46 +17,27 @@ export function BrandLogo({
   className,
 }: BrandLogoProps) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5 shrink-0', className)}>
-      <svg
-        width="30"
-        height="30"
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
+    <span className={cn('inline-flex items-center gap-2.5 sm:gap-3 shrink-0', className)}>
+      <span
         aria-hidden="true"
-        className="shrink-0"
+        className={cn(
+          'relative shrink-0 overflow-hidden rounded-full bg-white',
+          inverted
+            ? 'h-14 w-14 ring-2 ring-heritage-gold/45 shadow-sm'
+            : showTagline
+              ? 'h-12 w-12 ring-1 ring-border shadow-xs'
+              : 'h-11 w-11 sm:h-12 sm:w-12 ring-1 ring-border/80 shadow-xs'
+        )}
       >
-        <rect
-          x="1.5"
-          y="1.5"
-          width="29"
-          height="29"
-          rx="6"
-          className={cn(
-            'transition-colors duration-200',
-            inverted
-              ? 'stroke-heritage-gold/45 fill-white/10'
-              : 'stroke-primary/35 fill-primary/10'
-          )}
-          strokeWidth="1.5"
+        <Image
+          src={BRAND_LOGO_PATH}
+          alt=""
+          fill
+          priority
+          sizes="56px"
+          className="object-cover object-center scale-[1.08]"
         />
-        <path
-          d="M16 6.5L19.2 13.8L25.5 16L19.2 18.2L16 25.5L12.8 18.2L6.5 16L12.8 13.8L16 6.5Z"
-          className={cn(
-            'transition-colors duration-200',
-            inverted ? 'fill-heritage-gold' : 'fill-heritage-terracotta'
-          )}
-        />
-        <circle
-          cx="16"
-          cy="16"
-          r="2.2"
-          className={cn(
-            inverted ? 'fill-navy' : 'fill-primary'
-          )}
-        />
-      </svg>
+      </span>
       <span className="flex flex-col leading-none">
         <span
           className={cn(
