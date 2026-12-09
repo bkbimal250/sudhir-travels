@@ -98,7 +98,7 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
                   <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Plan {config.title.split('&')[0]?.trim()}
                 </Button>
-                <Button asChild variant="accent" size="md">
+                <Button asChild variant="whatsapp" size="md">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     WhatsApp MSR Desk

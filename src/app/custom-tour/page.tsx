@@ -143,7 +143,7 @@ export default async function CustomTourPage({
                 </div>
 
                 <div className="grid grid-cols-1 gap-2 pt-1">
-                  <Button asChild variant="accent" size="sm">
+                  <Button asChild variant="whatsapp" size="sm">
                     <a
                       href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
                       target="_blank"

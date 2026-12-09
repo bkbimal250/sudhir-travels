@@ -166,7 +166,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-border">
-                <Button asChild variant="accent" size="md" className="flex-1">
+                <Button asChild variant="whatsapp" size="md" className="flex-1">
                   <a
                     href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
                     target="_blank"

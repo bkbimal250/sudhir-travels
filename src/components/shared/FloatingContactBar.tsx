@@ -31,7 +31,7 @@ export function FloatingContactBar() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat on WhatsApp with ${BRAND.name}`}
-        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow-md hover:bg-primary-hover transition-colors"
+        className="inline-flex h-11 items-center gap-2 rounded-md bg-whatsapp px-3.5 text-xs font-semibold text-whatsapp-foreground shadow-md hover:bg-whatsapp-hover transition-colors"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         <span className="hidden sm:inline">WhatsApp</span>

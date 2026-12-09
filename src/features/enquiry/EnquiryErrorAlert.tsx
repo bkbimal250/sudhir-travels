@@ -72,7 +72,7 @@ export function EnquiryErrorAlert({
           </Button>
         )}
 
-        <Button asChild variant="accent" size="sm">
+        <Button asChild variant="whatsapp" size="sm">
           <a href={whatsappFallbackUrl} target="_blank" rel="noopener noreferrer">
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Send via WhatsApp Instead</span>

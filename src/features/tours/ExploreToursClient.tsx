@@ -653,7 +653,7 @@ export function ExploreToursClient() {
                     </Button>
                   )}
                   {customTour && (
-                    <Button asChild variant="accent">
+                    <Button asChild variant="whatsapp">
                       <a
                         href={getTourWhatsAppUrl(customTour)}
                         target="_blank"

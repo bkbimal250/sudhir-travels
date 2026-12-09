@@ -115,7 +115,7 @@ export function FaqsPageClient({ groups }: FaqsPageClientProps) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="accent" size="md">
+            <Button asChild variant="whatsapp" size="md">
               <a
                 href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
                 target="_blank"

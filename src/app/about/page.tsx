@@ -113,7 +113,7 @@ export default function AboutPage() {
                     Custom Tour Planner
                   </Link>
                 </Button>
-                <Button asChild variant="accent" size="md">
+                <Button asChild variant="whatsapp" size="md">
                   <a
                     href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
                     target="_blank"

@@ -347,7 +347,7 @@ export function DestinationsDirectory() {
                             >
                               Enquire Custom Visit
                             </Button>
-                            <Button asChild variant="accent" size="sm">
+                            <Button asChild variant="whatsapp" size="sm">
                               <a
                                 href={getCustomDestinationWhatsAppUrl(item.name, item.state)}
                                 target="_blank"
@@ -372,7 +372,7 @@ export function DestinationsDirectory() {
                                 </Link>
                               </Button>
                             )}
-                            <Button asChild variant="accent" size="sm">
+                            <Button asChild variant="whatsapp" size="sm">
                               <a
                                 href={getCustomDestinationWhatsAppUrl(item.name, item.state)}
                                 target="_blank"
@@ -501,7 +501,7 @@ export function DestinationsDirectory() {
                                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                                 Plan Custom
                               </Button>
-                              <Button asChild variant="accent" size="sm">
+                              <Button asChild variant="whatsapp" size="sm">
                                 <a
                                   href={getDestinationGuideWhatsAppUrl(dest)}
                                   target="_blank"

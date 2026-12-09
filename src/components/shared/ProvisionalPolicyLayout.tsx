@@ -108,7 +108,7 @@ export function ProvisionalPolicyLayout({
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="accent" size="sm">
+            <Button asChild variant="whatsapp" size="sm">
               <a
                 href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
                 target="_blank"

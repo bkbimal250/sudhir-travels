@@ -687,7 +687,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
               <span>Call</span>
             </a>
           </Button>
-          <Button asChild variant="accent" size="sm" className="h-10 px-2 sm:px-3.5">
+          <Button asChild variant="whatsapp" size="sm" className="h-10 px-2 sm:px-3.5">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>WhatsApp</span>

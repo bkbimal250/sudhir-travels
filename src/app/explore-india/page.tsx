@@ -224,7 +224,7 @@ export default function ExploreIndiaPage() {
                 All 36 Indian Destination Guides
               </Heading>
             </div>
-            <Button asChild variant="accent" size="sm">
+            <Button asChild variant="whatsapp" size="sm">
               <a
                 href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
                 target="_blank"

@@ -14,6 +14,8 @@ const buttonVariants = cva(
           'bg-heritage-gold text-navy font-semibold shadow-xs hover:bg-heritage-saffron hover:text-navy',
         heritage:
           'bg-heritage-terracotta text-heritage-ivory font-semibold shadow-xs hover:bg-heritage-terracotta/90',
+        whatsapp:
+          'bg-whatsapp text-whatsapp-foreground font-semibold shadow-xs hover:bg-whatsapp-hover active:bg-whatsapp-hover',
         secondary:
           'bg-navy text-navy-foreground shadow-xs hover:bg-navy/90',
         outline:

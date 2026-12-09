@@ -171,7 +171,7 @@ export function TourCard({ tour, viewMode, headingAs = 'h2' }: TourCardProps) {
             <Button asChild variant="outline" size="sm">
               <Link href={`/tours/${tour.slug}`}>View Tour Details</Link>
             </Button>
-            <Button asChild variant="accent" size="sm">
+            <Button asChild variant="whatsapp" size="sm">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 WhatsApp Enquiry

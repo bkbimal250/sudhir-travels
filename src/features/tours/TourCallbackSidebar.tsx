@@ -481,7 +481,7 @@ export function TourCallbackSidebar({ tour }: TourCallbackSidebarProps) {
 
               <Button
                 asChild
-                variant="accent"
+                variant="whatsapp"
                 size="md"
                 className="w-full whitespace-normal text-center h-auto min-h-10 py-2"
               >

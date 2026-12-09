@@ -137,7 +137,7 @@ export function DestinationDetailsView({
                   <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Plan Custom {destination.name} Tour
                 </Button>
-                <Button asChild variant="accent" size="md">
+                <Button asChild variant="whatsapp" size="md">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     WhatsApp Enquiry
@@ -445,7 +445,7 @@ export function DestinationDetailsView({
                 )}
                 <Button
                   asChild
-                  variant="accent"
+                  variant="whatsapp"
                   size="md"
                   className="max-w-full whitespace-normal text-center h-auto min-h-10 py-2"
                 >
