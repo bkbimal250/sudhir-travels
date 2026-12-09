@@ -32,8 +32,8 @@ export function BrandLogo({
           className={cn(
             'transition-colors duration-200',
             inverted
-              ? 'stroke-white/40 fill-white/10'
-              : 'stroke-primary/40 fill-primary/10'
+              ? 'stroke-heritage-gold/45 fill-white/10'
+              : 'stroke-primary/35 fill-primary/10'
           )}
           strokeWidth="1.5"
         />
@@ -41,7 +41,7 @@ export function BrandLogo({
           d="M16 6.5L19.2 13.8L25.5 16L19.2 18.2L16 25.5L12.8 18.2L6.5 16L12.8 13.8L16 6.5Z"
           className={cn(
             'transition-colors duration-200',
-            inverted ? 'fill-amber-300' : 'fill-accent'
+            inverted ? 'fill-heritage-gold' : 'fill-heritage-terracotta'
           )}
         />
         <circle
@@ -49,15 +49,15 @@ export function BrandLogo({
           cy="16"
           r="2.2"
           className={cn(
-            inverted ? 'fill-[#101C29]' : 'fill-primary'
+            inverted ? 'fill-navy' : 'fill-primary'
           )}
         />
       </svg>
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-display text-base sm:text-lg font-semibold tracking-tight whitespace-nowrap',
-            inverted ? 'text-white' : 'text-foreground'
+            'font-display text-base sm:text-lg font-bold tracking-tight whitespace-nowrap',
+            inverted ? 'text-white' : 'text-navy'
           )}
         >
           {BRAND.name}
@@ -65,8 +65,8 @@ export function BrandLogo({
         {showTagline && (
           <span
             className={cn(
-              'text-[10px] tracking-[0.06em] uppercase mt-1 whitespace-nowrap',
-              inverted ? 'text-white/75' : 'text-muted-foreground'
+              'text-[10px] tracking-[0.06em] uppercase mt-1 whitespace-nowrap font-medium',
+              inverted ? 'text-heritage-gold' : 'text-muted-foreground'
             )}
           >
             {BRAND.tagline}

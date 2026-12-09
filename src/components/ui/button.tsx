@@ -9,19 +9,21 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-primary text-primary-foreground hover:opacity-92 active:opacity-85',
+          'bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover active:bg-primary-hover',
         accent:
-          'bg-accent text-accent-foreground font-semibold hover:opacity-92 active:opacity-85',
+          'bg-heritage-gold text-navy font-semibold shadow-xs hover:bg-heritage-saffron hover:text-navy',
+        heritage:
+          'bg-heritage-terracotta text-heritage-ivory font-semibold shadow-xs hover:bg-heritage-terracotta/90',
         secondary:
-          'bg-secondary-accent text-secondary-accent-foreground hover:opacity-92',
+          'bg-navy text-navy-foreground shadow-xs hover:bg-navy/90',
         outline:
-          'border border-border-strong bg-transparent text-foreground hover:bg-surface',
+          'border border-border-strong bg-card text-foreground hover:bg-surface hover:border-primary/45',
         subtle:
-          'bg-muted text-foreground hover:opacity-85',
+          'bg-surface text-foreground hover:bg-border/60',
         ghost:
           'bg-transparent text-foreground hover:bg-surface',
         link:
-          'bg-transparent text-primary underline-offset-4 hover:underline p-0 h-auto',
+          'bg-transparent text-primary underline-offset-4 hover:text-primary-hover hover:underline p-0 h-auto',
       },
       size: {
         sm: 'h-9 px-3.5 py-2 text-xs',

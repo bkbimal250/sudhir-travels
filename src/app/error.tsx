@@ -28,7 +28,7 @@ export default function GlobalErrorPage({ error, reset }: ErrorPageProps) {
     <Section surface="canvas" spacing="spacious">
       <Container width="narrow">
         <Card variant="elevated" padding="lg" className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface text-accent">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-heritage-ivory text-heritage-terracotta border border-heritage-gold/45">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
           </div>
 

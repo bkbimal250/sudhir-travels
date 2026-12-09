@@ -67,17 +67,17 @@ export function InspirationGallerySection() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/15 to-transparent"
               />
-              <div className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md bg-black/55 text-white opacity-90 group-hover:opacity-100">
+              <div className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md bg-navy/65 text-white opacity-90 group-hover:opacity-100">
                 <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
-                <p className="text-[11px] text-amber-200">{photo.category}</p>
+                <p className="text-[11px] font-medium text-heritage-gold">{photo.category}</p>
                 <p className="font-display text-sm font-semibold leading-snug">
                   {photo.title}
                 </p>
-                <p className="text-[11px] text-white/80">{photo.location}</p>
+                <p className="text-[11px] text-white/85">{photo.location}</p>
               </div>
             </button>
           ))}
@@ -99,21 +99,21 @@ export function CustomToursSection({ onPlanTrip }: SectionActionProps) {
   const customTour = React.useMemo(() => getCustomTour(), []);
 
   return (
-    <Section id="custom-tours" spacing="default" surface="primary">
+    <Section id="custom-tours" spacing="default" surface="terracotta">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-accent dark:text-primary-foreground/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-heritage-gold">
               Tailored Domestic Journeys · Package #20
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight text-primary-foreground">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight text-white">
               {customTour?.title ?? 'Apni Pasand Ka India Tour'}
             </h2>
-            <p className="font-devanagari text-sm sm:text-base text-primary-foreground/90">
+            <p className="font-devanagari text-sm sm:text-base text-heritage-ivory">
               {customTour?.hindiTitle ??
                 'अपनी पसंद की तारीख़, वाहन और ठहरने की सुविधा के अनुसार कस्टम यात्रा बनवाएँ।'}
             </p>
-            <p className="text-sm sm:text-base text-primary-foreground/85 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-heritage-ivory/90 max-w-2xl leading-relaxed">
               {customTour?.detailedOverview ??
                 'From 3-day Jharkhand waterfall weekends to multi-state pilgrimages, our Ranchi desk crafts routes around your exact dates, hotel category, meal plan, and vehicle size.'}
             </p>
@@ -131,14 +131,14 @@ export function CustomToursSection({ onPlanTrip }: SectionActionProps) {
                   customTour?.region ?? 'Jharkhand & East'
                 )
               }
-              className="text-xs sm:text-sm font-medium text-primary-foreground/90 hover:text-primary-foreground underline underline-offset-4 cursor-pointer"
+              className="text-xs sm:text-sm font-medium text-heritage-ivory hover:text-white underline underline-offset-4 cursor-pointer"
             >
               Quick Enquiry Drawer →
             </button>
             {customTour && (
               <Link
                 href={`/tours/${customTour.slug}`}
-                className="text-xs sm:text-sm font-medium text-primary-foreground/90 hover:text-primary-foreground underline underline-offset-4"
+                className="text-xs sm:text-sm font-medium text-heritage-ivory hover:text-white underline underline-offset-4"
               >
                 Inspect Custom Tour Options →
               </Link>
@@ -147,7 +147,7 @@ export function CustomToursSection({ onPlanTrip }: SectionActionProps) {
               href={`https://wa.me/${BRAND.contact.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-primary-foreground/90 hover:text-primary-foreground underline underline-offset-4 tabular-nums"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-heritage-gold hover:text-white underline underline-offset-4 tabular-nums"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp MSR Desk ({BRAND.contact.phoneDisplay})</span>
@@ -174,7 +174,7 @@ export function FaqSection() {
           </Heading>
         </div>
 
-        <div className="divide-y divide-border rounded-lg border border-border bg-surface-elevated">
+        <div className="divide-y divide-border rounded-lg border border-border bg-card shadow-xs">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -183,9 +183,9 @@ export function FaqSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenId(isOpen ? '' : item.id)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer hover:bg-surface/60 transition-colors"
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer hover:bg-surface/70 transition-colors"
                 >
-                  <span className="font-display text-base sm:text-lg font-semibold text-foreground">
+                  <span className="font-sans text-base sm:text-lg font-semibold text-foreground">
                     {item.question}
                   </span>
                   <ChevronDown
@@ -228,19 +228,19 @@ export function ContactEnquirySection() {
               automated bots or hidden fees.
             </p>
 
-            <Card variant="subtle" padding="md" className="space-y-4">
+            <Card variant="heritage" padding="md" className="space-y-4">
               <div className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-medium text-muted-foreground">Headquarters &amp; Departure Hub</p>
-                  <p className="text-sm font-semibold text-foreground">
+                  <p className="text-sm font-semibold text-navy">
                     {BRAND.headquarters.fullLocation}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-medium text-muted-foreground">Direct Phone</p>
                   <a
@@ -253,7 +253,7 @@ export function ContactEnquirySection() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MessageCircle className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-medium text-muted-foreground">WhatsApp Enquiry</p>
                   <a

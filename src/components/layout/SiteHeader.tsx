@@ -3,10 +3,9 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, MapPin, Menu, Moon, Phone, Sun } from 'lucide-react';
+import { ChevronDown, MapPin, Menu, Phone } from 'lucide-react';
 import { BRAND } from '@/data/brand';
 import { getMegaMenuZones, getNavigationItems } from '@/services/tour-service';
-import { useTheme } from '@/hooks/use-theme';
 import { cn } from '@/lib/cn';
 import type { IndiaRegion } from '@/types/travel';
 import { Button } from '@/components/ui/button';
@@ -18,18 +17,14 @@ import {
   DrawerTitle,
 } from '@/components/ui/drawer';
 import { BrandLogo } from '@/components/shared/BrandLogo';
-import { ThemeSwitcher } from '@/components/shared/ThemeSwitcher';
 import { EnquiryDrawer } from '@/features/enquiry/EnquiryDrawer';
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
-  const { theme, toggleTheme, mounted } = useTheme();
 
   const headerNavItems = React.useMemo(() => getNavigationItems(), []);
   const megaMenuZones = React.useMemo(() => getMegaMenuZones(), []);
 
-  const [scrolled, setScrolled] = React.useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [enquiryOpen, setEnquiryOpen] = React.useState(false);
@@ -38,17 +33,6 @@ export function SiteHeader() {
 
   const megaMenuTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const megaMenuTriggerRef = React.useRef<HTMLButtonElement | null>(null);
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const isTransparent = isHome && !scrolled && !megaMenuOpen;
 
   const openMegaMenu = () => {
     if (megaMenuTimeoutRef.current) clearTimeout(megaMenuTimeoutRef.current);
@@ -78,27 +62,14 @@ export function SiteHeader() {
             setMegaMenuOpen(false);
           }
         }}
-        className={cn(
-          'z-40 w-full transition-colors duration-200',
-          isHome ? 'fixed top-0 inset-x-0' : 'sticky top-0',
-          isTransparent
-            ? 'bg-gradient-to-b from-black/65 via-black/35 to-transparent text-white border-b border-white/15'
-            : 'bg-background/95 backdrop-blur-md text-foreground border-b border-border shadow-xs'
-        )}
+        className="sticky top-0 z-40 w-full bg-card text-foreground border-b border-border shadow-header"
       >
-        {/* Desktop Utility Bar */}
-        <div
-          className={cn(
-            'hidden lg:block border-b text-[11px] transition-colors duration-200',
-            isTransparent
-              ? 'border-white/15 bg-black/25 text-white/85'
-              : 'border-border bg-surface text-muted-foreground'
-          )}
-        >
+        {/* Clean Utility Bar */}
+        <div className="hidden lg:block border-b border-border bg-background text-[11px] text-muted-foreground">
           <div className="mx-auto flex h-8 max-w-[1380px] items-center justify-between px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3 w-3 text-accent" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                <MapPin className="h-3 w-3 text-heritage-terracotta" aria-hidden="true" />
                 <span>{BRAND.headquarters.fullLocation}</span>
               </span>
               <span aria-hidden="true">·</span>
@@ -112,10 +83,7 @@ export function SiteHeader() {
               <span aria-hidden="true">·</span>
               <a
                 href={`tel:${BRAND.contact.phoneRaw}`}
-                className={cn(
-                  'inline-flex items-center gap-1.5 font-semibold tabular-nums hover:underline',
-                  isTransparent ? 'text-white' : 'text-foreground'
-                )}
+                className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover hover:underline tabular-nums"
               >
                 <Phone className="h-3 w-3" aria-hidden="true" />
                 <span>{BRAND.contact.phoneDisplay}</span>
@@ -124,10 +92,10 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Main Navigation Row */}
-        <div className="relative mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Main White Navigation Row */}
+        <div className="relative mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 bg-card">
           <Link href="/" className="shrink-0">
-            <BrandLogo inverted={isTransparent} />
+            <BrandLogo />
           </Link>
 
           <nav
@@ -156,10 +124,9 @@ export function SiteHeader() {
                       onClick={() => setMegaMenuOpen((prev) => !prev)}
                       className={cn(
                         'inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-2 transition-colors cursor-pointer',
-                        isTransparent
-                          ? 'text-white/90 hover:text-white'
-                          : 'text-muted-foreground hover:text-foreground',
-                        isActive && (isTransparent ? 'text-white underline' : 'text-foreground underline')
+                        isActive || megaMenuOpen
+                          ? 'text-primary font-semibold'
+                          : 'text-muted-foreground hover:text-primary'
                       )}
                     >
                       <span>{item.label}</span>
@@ -181,11 +148,10 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'whitespace-nowrap shrink-0 py-2 transition-colors underline-offset-4 hover:underline',
-                    isTransparent
-                      ? 'text-white/90 hover:text-white'
-                      : 'text-muted-foreground hover:text-foreground',
-                    isActive && (isTransparent ? 'text-white underline' : 'text-foreground underline')
+                    'whitespace-nowrap shrink-0 py-2 transition-colors underline-offset-4 hover:text-primary hover:underline',
+                    isActive
+                      ? 'text-primary font-semibold underline'
+                      : 'text-muted-foreground'
                   )}
                 >
                   {item.label}
@@ -194,44 +160,11 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Right Controls: Theme Switcher + Plan Your Trip + Mobile Trigger */}
+          {/* Right Controls: Plan Your Trip + Mobile Menu */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                mounted && theme === 'royal-midnight'
-                  ? 'Switch to Incredible India light theme'
-                  : 'Switch to Royal Midnight dark theme'
-              }
-              title={
-                mounted && theme === 'royal-midnight'
-                  ? 'Theme: Royal Midnight (click to switch)'
-                  : 'Theme: Incredible India (click to switch)'
-              }
-              className={cn(
-                'hidden sm:inline-flex h-9 md:min-w-[138px] items-center justify-center gap-1.5 rounded-md border px-2.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer',
-                isTransparent
-                  ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-                  : 'border-border bg-surface text-foreground hover:bg-muted'
-              )}
-            >
-              {mounted && theme === 'royal-midnight' ? (
-                <>
-                  <Moon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  <span className="hidden md:inline">Royal Midnight</span>
-                </>
-              ) : (
-                <>
-                  <Sun className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  <span className="hidden md:inline">Incredible India</span>
-                </>
-              )}
-            </button>
-
             <Button
               type="button"
-              variant={isTransparent ? 'accent' : 'primary'}
+              variant="primary"
               size="sm"
               className="hidden sm:inline-flex"
               onClick={() => {
@@ -248,10 +181,7 @@ export function SiteHeader() {
               variant="outline"
               size="icon"
               aria-label="Open navigation menu"
-              className={cn(
-                'xl:hidden',
-                isTransparent && 'border-white/30 bg-white/10 text-white hover:bg-white/20'
-              )}
+              className="xl:hidden"
               onClick={() => setMobileMenuOpen(true)}
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
@@ -265,12 +195,12 @@ export function SiteHeader() {
             id="desktop-destinations-mega-menu"
             onMouseEnter={openMegaMenu}
             onMouseLeave={closeMegaMenuWithDelay}
-            className="hidden xl:block border-t border-border bg-surface-elevated text-foreground shadow-lg"
+            className="hidden xl:block border-t border-border bg-card text-foreground shadow-md"
           >
             <div className="mx-auto max-w-[1380px] px-8 py-7">
               <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
                 <div>
-                  <p className="font-display text-lg font-semibold text-foreground">
+                  <p className="font-display text-lg font-semibold text-navy">
                     Discover Domestic India by Region
                   </p>
                   <p className="text-xs text-muted-foreground">
@@ -295,13 +225,13 @@ export function SiteHeader() {
                 {megaMenuZones.map((zone) => (
                   <div
                     key={zone.zone}
-                    className="rounded-md border border-border bg-surface/60 p-4 space-y-2.5"
+                    className="rounded-md border border-border bg-background p-4 space-y-2.5"
                   >
                     <div className="flex items-baseline justify-between gap-2 border-b border-border pb-2">
-                      <h3 className="font-display text-base font-semibold text-foreground">
+                      <h3 className="font-display text-base font-semibold text-navy">
                         {zone.zone}
                       </h3>
-                      <span className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                      <span className="font-devanagari text-xs font-medium text-heritage-terracotta">
                         {zone.hindiZone}
                       </span>
                     </div>
@@ -334,13 +264,13 @@ export function SiteHeader() {
 
       {/* Responsive Mobile Navigation Drawer */}
       <Drawer open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-        <DrawerContent side="left" className="w-[calc(100vw-2rem)] sm:max-w-sm">
+        <DrawerContent side="left" className="w-[calc(100vw-2rem)] sm:max-w-sm bg-card">
           <DrawerHeader>
             <DrawerTitle>
               <BrandLogo showTagline />
             </DrawerTitle>
             <DrawerDescription className="sr-only">
-              Browse domestic India tours, destination guides, theme preferences, and enquiry tools.
+              Browse domestic India tours, destination guides, and enquiry tools.
             </DrawerDescription>
           </DrawerHeader>
 
@@ -359,8 +289,8 @@ export function SiteHeader() {
                   className={cn(
                     'rounded-md px-3 py-2 text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-foreground hover:bg-surface'
+                      ? 'bg-primary text-primary-foreground font-semibold'
+                      : 'text-foreground hover:bg-surface hover:text-primary'
                   )}
                 >
                   {item.label}
@@ -386,7 +316,7 @@ export function SiteHeader() {
                   key={cat.href}
                   href={cat.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-sm border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                  className="rounded-sm border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
                 >
                   {cat.label}
                 </Link>
@@ -395,10 +325,6 @@ export function SiteHeader() {
           </div>
 
           <div className="mt-auto space-y-4 border-t border-border pt-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-muted-foreground">Display Theme</p>
-              <ThemeSwitcher className="w-full justify-between" />
-            </div>
             <Button
               type="button"
               variant="primary"
@@ -416,7 +342,7 @@ export function SiteHeader() {
               <p>{BRAND.headquarters.fullLocation}</p>
               <a
                 href={`tel:${BRAND.contact.phoneRaw}`}
-                className="inline-flex items-center gap-2 font-semibold text-foreground hover:underline tabular-nums"
+                className="inline-flex items-center gap-2 font-semibold text-primary hover:underline tabular-nums"
               >
                 <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{BRAND.contact.phoneDisplay}</span>

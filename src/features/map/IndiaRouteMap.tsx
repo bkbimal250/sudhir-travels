@@ -52,9 +52,9 @@ export default function IndiaRouteMap({
         L.polyline(
           [hqCoords, [hub.coordinates.lat, hub.coordinates.lng]],
           {
-            color: '#B85C38',
+            color: '#8B3526',
             weight: 1.75,
-            opacity: 0.65,
+            opacity: 0.7,
             dashArray: '5 6',
           }
         ).addTo(map);
@@ -65,9 +65,9 @@ export default function IndiaRouteMap({
         [hub.coordinates.lat, hub.coordinates.lng],
         {
           radius: isHq ? 9 : 7,
-          color: isHq ? '#123C32' : '#172521',
+          color: isHq ? '#0F172A' : '#FFFFFF',
           weight: 2,
-          fillColor: isHq ? '#E69A35' : '#123C32',
+          fillColor: isHq ? '#E9B44C' : '#1D4ED8',
           fillOpacity: 0.95,
         }
       ).addTo(map);
@@ -118,8 +118,8 @@ export default function IndiaRouteMap({
       const isHq = id === 'hub-ranchi';
       marker.setStyle({
         radius: isSelected ? 10 : isHq ? 9 : 7,
-        fillColor: isSelected ? '#E69A35' : isHq ? '#B85C38' : '#123C32',
-        color: isSelected ? '#172521' : '#FFFFFF',
+        fillColor: isSelected ? '#E9B44C' : isHq ? '#8B3526' : '#1D4ED8',
+        color: isSelected ? '#0F172A' : '#FFFFFF',
       });
     });
   }, [activeHubId, hubs]);

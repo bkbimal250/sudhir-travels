@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Building2,
   Calendar,
+  Check,
   ChevronRight,
   Compass,
   Hotel,
@@ -95,7 +96,7 @@ export function DestinationDetailsView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
-                <span className="font-semibold text-secondary-accent dark:text-accent">
+                <span className="font-semibold text-heritage-terracotta">
                   {destination.macroZone}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -108,7 +109,7 @@ export function DestinationDetailsView({
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] tracking-[-0.015em] text-foreground">
                   {destination.name} Travel Guide
                 </h1>
-                <p className="font-devanagari text-base sm:text-lg text-secondary-accent dark:text-accent">
+                <p className="font-devanagari text-base sm:text-lg font-medium text-heritage-terracotta">
                   {destination.hindiName}
                 </p>
               </div>
@@ -121,7 +122,7 @@ export function DestinationDetailsView({
                 {destination.introduction}
               </p>
 
-              <p className="font-devanagari text-xs sm:text-sm text-muted-foreground border-l-2 border-accent pl-3 py-0.5">
+              <p className="font-devanagari text-xs sm:text-sm text-navy rounded-md border border-heritage-gold/45 bg-heritage-ivory px-3.5 py-2">
                 {destination.hindiOverview}
               </p>
 
@@ -163,10 +164,10 @@ export function DestinationDetailsView({
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                  <p className="text-[11px] text-amber-200">{destination.macroZone}</p>
+                  <p className="text-[11px] font-medium text-heritage-gold">{destination.macroZone}</p>
                   <p className="font-display text-base font-semibold">
                     {destination.name} · {destination.capitalCity}
                   </p>
@@ -196,11 +197,11 @@ export function DestinationDetailsView({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {destination.majorAttractions.map((item) => (
                     <Card key={item.name} variant="elevated" padding="md" className="space-y-2">
-                      <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-heritage-terracotta">
                         <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{item.location}</span>
                       </p>
-                      <h3 className="font-display text-base font-semibold text-foreground leading-snug">
+                      <h3 className="font-sans text-base font-bold text-foreground leading-snug">
                         {item.name}
                       </h3>
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -211,39 +212,39 @@ export function DestinationDetailsView({
                 </div>
               </div>
 
-              {/* Historical Significance & Famous Temples */}
+              {/* Historical Significance & Famous Temples (Indian Heritage Sections) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-border pt-8">
-                <Card variant="elevated" padding="md" className="space-y-3">
-                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                <Card variant="heritage" padding="md" className="space-y-3">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                     <Landmark className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Historical Significance
                   </p>
-                  <h2 className="font-display text-xl font-semibold text-foreground">
+                  <h2 className="font-display text-xl font-semibold text-navy">
                     Heritage &amp; Past Epochs
                   </h2>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-xs sm:text-sm text-navy/85 leading-relaxed">
                     {destination.historicalSignificance}
                   </p>
                 </Card>
 
-                <Card variant="elevated" padding="md" className="space-y-3">
-                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                <Card variant="heritage" padding="md" className="space-y-3">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                     <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Sacred Shrines &amp; Heritage Temples
                   </p>
-                  <h2 className="font-display text-xl font-semibold text-foreground">
+                  <h2 className="font-display text-xl font-semibold text-navy">
                     Famous Temples &amp; Sanctuaries
                   </h2>
                   <ul className="space-y-3">
                     {destination.famousTemples.map((temple) => (
-                      <li key={temple.name} className="border-t border-border/70 pt-2.5 first:border-t-0 first:pt-0">
-                        <p className="text-sm font-semibold text-foreground">
+                      <li key={temple.name} className="border-t border-heritage-gold/35 pt-2.5 first:border-t-0 first:pt-0">
+                        <p className="text-sm font-semibold text-navy">
                           {temple.name}{' '}
-                          <span className="text-xs font-normal text-muted-foreground">
+                          <span className="text-xs font-normal text-navy/75">
                             — {temple.city}
                           </span>
                         </p>
-                        <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
+                        <p className="text-xs text-navy/80 leading-relaxed mt-0.5">
                           {temple.note}
                         </p>
                       </li>
@@ -255,7 +256,7 @@ export function DestinationDetailsView({
               {/* Local Culture & Popular Foods */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-border pt-8">
                 <Card variant="elevated" padding="md" className="space-y-3">
-                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                     <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                     People, Arts &amp; Customs
                   </p>
@@ -268,11 +269,11 @@ export function DestinationDetailsView({
                 </Card>
 
                 <Card variant="elevated" padding="md" className="space-y-3">
-                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                     <Utensils className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Regional Cuisine
                   </p>
-                  <h2 className="font-display text-xl font-semibold text-foreground">
+                  <h2 className="font-sans text-xl font-bold text-foreground">
                     Popular Local Foods
                   </h2>
                   <ul className="space-y-2.5">
@@ -289,19 +290,19 @@ export function DestinationDetailsView({
               </div>
 
               {/* Recommended Experiences */}
-              <Card variant="elevated" padding="md" className="space-y-3 border-t border-border">
+              <Card variant="elevated" padding="md" className="space-y-3">
                 <Heading variant="eyebrow" as="p">
                   Curated Moments
                 </Heading>
-                <h2 className="font-display text-xl font-semibold text-foreground">
+                <h2 className="font-sans text-xl font-bold text-foreground">
                   Recommended Experiences in {destination.name}
                 </h2>
                 <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
                   {destination.recommendedExperiences.map((exp) => (
                     <li key={exp} className="flex items-start gap-2.5">
-                      <span
+                      <Check
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 rounded-full bg-primary shrink-0"
+                        className="mt-1 h-3.5 w-3.5 text-primary shrink-0"
                       />
                       <span>{exp}</span>
                     </li>
@@ -311,13 +312,13 @@ export function DestinationDetailsView({
             </div>
 
             {/* Right 4 Columns: Seasonal Guidance, Accommodation & Custom Tour Action */}
-            <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+            <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
               <Card variant="elevated" padding="md" className="space-y-3">
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                   <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Seasonal Planning
                 </p>
-                <h2 className="font-display text-lg font-semibold text-foreground">
+                <h2 className="font-sans text-lg font-bold text-foreground">
                   Best Window: {destination.seasonalGuidance.bestMonths}
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -326,11 +327,11 @@ export function DestinationDetailsView({
               </Card>
 
               <Card variant="elevated" padding="md" className="space-y-3">
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                   <Hotel className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Illustrative Stays
                 </p>
-                <h2 className="font-display text-lg font-semibold text-foreground">
+                <h2 className="font-sans text-lg font-bold text-foreground">
                   Accommodation Guidance
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -346,7 +347,7 @@ export function DestinationDetailsView({
                 <Heading variant="eyebrow" as="p">
                   Tailored Ranchi Departure
                 </Heading>
-                <h2 className="font-display text-lg font-semibold text-foreground">
+                <h2 className="font-sans text-lg font-bold text-foreground">
                   Enquire About {destination.name}
                 </h2>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -409,7 +410,7 @@ export function DestinationDetailsView({
           ) : (
             <Card variant="elevated" padding="lg" className="space-y-4">
               <div className="space-y-2 max-w-2xl">
-                <h3 className="font-display text-xl font-semibold text-foreground">
+                <h3 className="font-sans text-xl font-bold text-foreground">
                   Arranged via Apni Pasand Ka India Tour (Custom Domestic Circuit)
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -479,12 +480,12 @@ export function DestinationDetailsView({
                 <Link
                   key={rel.id}
                   href={`/destinations/${rel.slug}`}
-                  className="rounded-lg border border-border bg-surface-elevated p-4 hover:border-primary/40 transition-colors space-y-1.5"
+                  className="rounded-lg border border-border bg-card p-4 shadow-xs hover:border-primary/45 transition-colors space-y-1.5"
                 >
-                  <p className="text-[11px] font-medium text-secondary-accent dark:text-accent">
+                  <p className="text-[11px] font-semibold text-heritage-terracotta">
                     {rel.macroZone} · {rel.entityType}
                   </p>
-                  <p className="font-display text-base font-semibold text-foreground">
+                  <p className="font-sans text-base font-bold text-foreground">
                     {rel.name}
                   </p>
                   <p className="font-devanagari text-xs text-muted-foreground">

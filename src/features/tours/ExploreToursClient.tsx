@@ -512,10 +512,10 @@ export function ExploreToursClient() {
           {/* Desktop Sidebar Filters */}
           <aside
             aria-label="Filter domestic tours"
-            className="hidden lg:block lg:col-span-3 rounded-lg border border-border bg-surface-elevated p-5 sticky top-24"
+            className="hidden lg:block lg:col-span-3 rounded-lg border border-border bg-card p-5 shadow-xs sticky top-28"
           >
             <div className="flex items-center justify-between gap-2 border-b border-border pb-3 mb-4">
-              <h2 className="font-display text-base font-semibold text-foreground">
+              <h2 className="font-sans text-base font-bold text-foreground">
                 Refine Domestic Tours
               </h2>
               {activeFilterCount > 0 && (
@@ -595,7 +595,7 @@ export function ExploreToursClient() {
                 <div
                   role="group"
                   aria-label="Layout view switcher"
-                  className="inline-flex items-center rounded-md border border-border bg-surface-elevated p-0.5"
+                  className="inline-flex items-center rounded-md border border-border bg-card p-0.5"
                 >
                   <button
                     type="button"

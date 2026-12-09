@@ -17,7 +17,7 @@ const Label = React.forwardRef<
 Label.displayName = 'Label';
 
 const baseControlClasses =
-  'w-full rounded-md border border-input bg-surface-elevated px-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50';
+  'w-full rounded-md border border-input bg-card px-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50';
 
 const Input = React.forwardRef<
   HTMLInputElement,

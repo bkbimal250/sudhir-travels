@@ -4,7 +4,6 @@ import { BRAND } from '@/data/brand';
 import { TOUR_ASSETS } from '@/data/tours';
 import { buildTravelAgencySchema, getSiteUrl } from '@/lib/seo';
 import { MotionProvider } from '@/components/providers/MotionProvider';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { FloatingContactBar } from '@/components/shared/FloatingContactBar';
@@ -82,21 +81,6 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `
-  (function() {
-    try {
-      var t = localStorage.getItem('ntt-theme');
-      if (t === 'royal-midnight') {
-        document.documentElement.classList.add('dark');
-        document.documentElement.setAttribute('data-theme', 'royal-midnight');
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.setAttribute('data-theme', 'incredible-india');
-      }
-    } catch (e) {}
-  })();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -107,12 +91,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="incredible-india"
-      suppressHydrationWarning
       className={`${playfair.variable} ${manrope.variable} ${notoDevanagari.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <JsonLd data={travelAgencySchema} />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
@@ -123,14 +104,12 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
-          <ThemeProvider>
-            <SiteHeader />
-            <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">
-              {children}
-            </main>
-            <SiteFooter />
-            <FloatingContactBar />
-          </ThemeProvider>
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+          <FloatingContactBar />
         </MotionProvider>
       </body>
     </html>

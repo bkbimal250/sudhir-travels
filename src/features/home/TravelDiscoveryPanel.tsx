@@ -62,7 +62,7 @@ export function TravelDiscoveryPanel({
         <form
           onSubmit={handleSubmit}
           aria-label="Travel discovery search"
-          className="rounded-lg border border-border bg-surface-elevated p-5 sm:p-6 shadow-md"
+          className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-md"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
             <div className="lg:col-span-3">

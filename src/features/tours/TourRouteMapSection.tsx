@@ -31,7 +31,7 @@ export function TourRouteMapSection({ tour }: TourRouteMapSectionProps) {
   return (
     <section
       id="route-map"
-      className="scroll-mt-32 space-y-5 border-t border-border pt-10"
+      className="scroll-mt-32 lg:scroll-mt-40 space-y-5 border-t border-border pt-10"
     >
       <div className="space-y-2">
         <Heading variant="eyebrow" as="p">
@@ -50,7 +50,7 @@ export function TourRouteMapSection({ tour }: TourRouteMapSectionProps) {
       {/* Explicit Schematic & Multi-Modal Notice */}
       <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface p-3.5 text-xs text-muted-foreground">
         <Info
-          className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-0.5"
+          className="h-4 w-4 text-heritage-terracotta shrink-0 mt-0.5"
           aria-hidden="true"
         />
         <span>
@@ -74,19 +74,19 @@ export function TourRouteMapSection({ tour }: TourRouteMapSectionProps) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span className="font-semibold text-foreground">Map Legend:</span>
           <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#E69A35] text-[9px] font-bold text-[#172521] border border-[#123C32]">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-heritage-gold text-[9px] font-bold text-navy border border-navy">
               1
             </span>
             Primary Departure HQ (Ranchi)
           </span>
           <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#1D5E4F] text-[9px] font-bold text-white border border-white">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-heritage-terracotta text-[9px] font-bold text-white border border-white">
               2
             </span>
             Joining / Return Hub
           </span>
           <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#123C32] text-[9px] font-bold text-white border border-white">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-white border border-white">
               3
             </span>
             Destination / Overnight Stay
@@ -99,22 +99,22 @@ export function TourRouteMapSection({ tour }: TourRouteMapSectionProps) {
           </span>
           {mapModel.hasAirRailLeg && (
             <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-              <Plane className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-              <span className="inline-block w-5 border-t-2 border-dashed border-indigo-600 dark:border-indigo-400" />
+              <Plane className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <span className="inline-block w-5 border-t-2 border-dashed border-primary" />
               Proposed Flight / Rail Connect
             </span>
           )}
           {mapModel.hasFerryLeg && (
             <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-              <Ship className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-              <span className="inline-block w-5 border-t-2 border-dotted border-sky-600 dark:border-sky-400" />
+              <Ship className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
+              <span className="inline-block w-5 border-t-2 border-dotted border-navy" />
               Proposed Inter-Island Ferry Leg
             </span>
           )}
           {mapModel.hasOverlandLeg && (
             <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-              <Route className="h-3.5 w-3.5 text-secondary-accent dark:text-accent" aria-hidden="true" />
-              <span className="inline-block w-5 border-t-2 border-dashed border-[#B85C38]" />
+              <Route className="h-3.5 w-3.5 text-heritage-terracotta" aria-hidden="true" />
+              <span className="inline-block w-5 border-t-2 border-dashed border-heritage-terracotta" />
               Overland Schematic Sequence
             </span>
           )}
@@ -133,14 +133,14 @@ export function TourRouteMapSection({ tour }: TourRouteMapSectionProps) {
               className={cn(
                 'flex items-start justify-between gap-3 rounded-md border p-3.5 text-left text-xs transition-colors cursor-pointer',
                 isSelected
-                  ? 'border-primary bg-surface-elevated'
-                  : 'border-border bg-surface/60 hover:bg-surface'
+                  ? 'border-primary bg-card shadow-xs'
+                  : 'border-border bg-surface/60 hover:bg-card'
               )}
             >
               <div className="space-y-1 min-w-0">
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
                   <MapPin
-                    className="h-3.5 w-3.5 text-secondary-accent dark:text-accent shrink-0"
+                    className="h-3.5 w-3.5 text-heritage-terracotta shrink-0"
                     aria-hidden="true"
                   />
                   <span>

@@ -321,13 +321,13 @@ export function CustomTourPlanner({
         <div className="space-y-4 border-b border-border pb-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-heritage-terracotta">
                 Apni Pasand Ka India Tour · 4-Step Custom Planner
               </p>
               <h2
                 ref={stepHeadingRef}
                 tabIndex={-1}
-                className="font-display text-2xl font-semibold text-foreground mt-0.5 focus:outline-none"
+                className="font-sans text-2xl font-bold text-foreground mt-0.5 focus:outline-none"
               >
                 Step {step} of 4: {STEP_META[step - 1]?.title}
               </h2>
@@ -357,7 +357,7 @@ export function CustomTourPlanner({
                       isCurrent
                         ? 'border-primary bg-primary text-primary-foreground font-semibold'
                         : isDone
-                          ? 'border-emerald-600/35 bg-emerald-500/10 text-foreground cursor-pointer hover:bg-emerald-500/15'
+                          ? 'border-success/35 bg-success/10 text-foreground cursor-pointer hover:bg-success/15'
                           : 'border-border bg-surface text-muted-foreground opacity-80'
                     )}
                   >
@@ -367,7 +367,7 @@ export function CustomTourPlanner({
                         isCurrent
                           ? 'bg-white/20 text-primary-foreground'
                           : isDone
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-success text-white'
                             : 'bg-muted text-foreground'
                       )}
                     >
@@ -976,9 +976,9 @@ export function CustomTourPlanner({
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface-elevated p-3.5 text-xs text-muted-foreground">
+              <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface p-3.5 text-xs text-muted-foreground">
                 <Info
-                  className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-0.5"
+                  className="h-4 w-4 text-heritage-terracotta shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <span>

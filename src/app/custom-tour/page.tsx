@@ -97,8 +97,8 @@ export default async function CustomTourPage({
             <CustomTourPlanner initialDestinations={initialDestinations} />
           </div>
 
-          <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-            <Card variant="subtle" padding="md" className="space-y-4">
+          <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+            <Card variant="heritage" padding="md" className="space-y-4">
               <div className="space-y-1.5">
                 <Heading variant="eyebrow" as="p">
                   Apni Pasand Ka India Tour
@@ -136,7 +136,7 @@ export default async function CustomTourPage({
               <div className="space-y-2 border-t border-border pt-3">
                 <div className="flex items-start gap-2 text-xs text-muted-foreground">
                   <MapPin
-                    className="h-3.5 w-3.5 text-secondary-accent dark:text-accent shrink-0 mt-0.5"
+                    className="h-3.5 w-3.5 text-heritage-terracotta shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{BRAND.headquarters.fullLocation}</span>

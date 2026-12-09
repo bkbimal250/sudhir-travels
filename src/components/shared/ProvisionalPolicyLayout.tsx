@@ -50,7 +50,7 @@ export function ProvisionalPolicyLayout({
           <Heading variant="h1" as="h1">
             {title}
           </Heading>
-          <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+          <p className="font-devanagari text-sm sm:text-base text-heritage-terracotta">
             {hindiTitle}
           </p>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -60,15 +60,15 @@ export function ProvisionalPolicyLayout({
 
         {/* Mandatory Provisional Notice Banner */}
         <Card
-          variant="subtle"
+          variant="heritage"
           padding="md"
-          className="border-amber-600/35 bg-amber-50/70 dark:bg-amber-950/20 space-y-2"
+          className="space-y-2"
         >
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
             Provisional Policy Draft — Pending Management Approval
           </p>
-          <p className="text-xs sm:text-sm text-foreground leading-relaxed">
+          <p className="text-xs sm:text-sm text-navy leading-relaxed">
             This document contains <strong>provisional informational guidelines</strong> prepared
             for website clarity only and remains subject to formal approval and revision by{' '}
             <strong>{BRAND.name} ({BRAND.management} Management, {BRAND.headquarters.fullLocation})</strong>.
@@ -82,7 +82,7 @@ export function ProvisionalPolicyLayout({
         <div className="space-y-6">
           {sections.map((section, idx) => (
             <Card key={section.heading} variant="elevated" padding="md" className="space-y-2.5">
-              <h2 className="font-display text-lg sm:text-xl font-semibold text-foreground">
+              <h2 className="font-sans text-lg sm:text-xl font-semibold text-foreground">
                 {idx + 1}. {section.heading}
               </h2>
               <div className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">

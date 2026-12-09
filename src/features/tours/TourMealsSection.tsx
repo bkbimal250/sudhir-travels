@@ -26,7 +26,7 @@ function MealMatrixCell({
     return (
       <span
         title={rawLabel}
-        className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-600/30 bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+        className="inline-flex items-center gap-1.5 rounded-sm border border-success/30 bg-success/10 px-2 py-1 text-xs font-medium text-success"
       >
         <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>Included</span>
@@ -38,7 +38,7 @@ function MealMatrixCell({
     return (
       <span
         title={rawLabel}
-        className="inline-flex items-center gap-1.5 rounded-sm border border-amber-500/35 bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+        className="inline-flex items-center gap-1.5 rounded-sm border border-heritage-gold/50 bg-heritage-ivory px-2 py-1 text-xs font-medium text-heritage-terracotta"
       >
         <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>To Be Confirmed</span>
@@ -63,7 +63,7 @@ export function TourMealsSection({ tour }: TourMealsSectionProps) {
   return (
     <section
       id="meals"
-      className="scroll-mt-32 space-y-6 border-t border-border pt-10"
+      className="scroll-mt-32 lg:scroll-mt-40 space-y-6 border-t border-border pt-10"
     >
       <div className="space-y-2">
         <Heading variant="eyebrow" as="p">
@@ -123,7 +123,7 @@ export function TourMealsSection({ tour }: TourMealsSectionProps) {
       </Card>
 
       {/* Desktop Semantic Meal Matrix Table */}
-      <div className="hidden md:block overflow-x-auto rounded-lg border border-border bg-surface-elevated">
+      <div className="hidden md:block overflow-x-auto rounded-lg border border-border bg-card shadow-xs">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-surface text-muted-foreground">

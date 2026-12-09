@@ -1,5 +1,3 @@
-import type { ThemeMeta } from '@/types/theme';
-
 const configuredContactNumber =
   process.env.NEXT_PUBLIC_CONTACT_NUMBER?.trim() || '+919155506500';
 const configuredWhatsappNumber =
@@ -41,20 +39,3 @@ export const BRAND = {
   scope: 'All India Domestic Tourism Only',
   domesticNotice: 'Exclusively curated Indian domestic holidays · No international tours',
 } as const;
-
-export const THEMES: Record<'incredible-india' | 'royal-midnight', ThemeMeta> = {
-  'incredible-india': {
-    id: 'incredible-india',
-    label: 'Incredible India',
-    hindiLabel: 'अतुल्य भारत',
-    description: 'Sunlit sandstone canvas (#FAF7F0) with deep forest teal (#123C32) and saffron amber (#E69A35).',
-    isDark: false,
-  },
-  'royal-midnight': {
-    id: 'royal-midnight',
-    label: 'Royal Midnight',
-    hindiLabel: 'राजसी निशा',
-    description: 'Deep nocturnal indigo (#101C29) paired with burnished heritage gold (#D4AF67) and ivory prose.',
-    isDark: true,
-  },
-};

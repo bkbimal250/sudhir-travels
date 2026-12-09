@@ -69,12 +69,12 @@ export function IndiaMapSection() {
                     className={cn(
                       'w-full text-left rounded-md border p-4 transition-colors duration-150 cursor-pointer',
                       isSelected
-                        ? 'border-primary bg-surface-elevated'
-                        : 'border-border bg-surface/60 hover:bg-surface'
+                        ? 'border-primary bg-card shadow-xs'
+                        : 'border-border bg-surface/60 hover:bg-card'
                     )}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-display text-base font-semibold text-foreground">
+                      <span className="font-sans text-base font-bold text-foreground">
                         {hub.name}
                       </span>
                       <span className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
@@ -92,7 +92,7 @@ export function IndiaMapSection() {
             {activeHub && (
               <Card variant="subtle" padding="sm" className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <MapPin className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-heritage-terracotta shrink-0" aria-hidden="true" />
                   <div className="truncate">
                     <p className="text-xs text-muted-foreground">Selected Hub</p>
                     <p className="text-sm font-semibold text-foreground truncate">

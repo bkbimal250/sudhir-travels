@@ -64,7 +64,7 @@ export function TourGallerySection({ tour }: TourGallerySectionProps) {
   return (
     <section
       id="gallery"
-      className="scroll-mt-32 space-y-5 border-t border-border pt-10"
+      className="scroll-mt-32 lg:scroll-mt-40 space-y-5 border-t border-border pt-10"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
@@ -113,7 +113,7 @@ export function TourGallerySection({ tour }: TourGallerySectionProps) {
                   'inline-flex h-8 items-center gap-1.5 rounded-sm border px-3 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                   isActive
                     ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border bg-surface text-foreground hover:bg-surface-elevated'
+                    : 'border-border bg-card text-foreground hover:bg-surface'
                 )}
               >
                 <span>{category}</span>
@@ -144,10 +144,10 @@ export function TourGallerySection({ tour }: TourGallerySectionProps) {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
             />
             <div className="absolute inset-x-0 bottom-0 p-3 text-white space-y-0.5">
-              <p className="text-[10px] uppercase tracking-wider text-amber-200">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-heritage-gold">
                 {photo.category}
               </p>
               <p className="text-xs font-medium leading-tight truncate">
@@ -186,10 +186,10 @@ export function TourGallerySection({ tour }: TourGallerySectionProps) {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-3.5 text-white space-y-0.5">
-                    <p className="text-[10px] uppercase tracking-wider text-amber-200">
+                    <p className="text-[10px] font-medium uppercase tracking-wider text-heritage-gold">
                       {photo.category} · {photo.location}
                     </p>
                     <p className="text-xs font-semibold truncate">
@@ -202,7 +202,7 @@ export function TourGallerySection({ tour }: TourGallerySectionProps) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-border bg-surface px-3 py-2 text-xs">
+        <div className="flex items-center justify-between border-t border-border bg-card px-3 py-2 text-xs">
           <button
             type="button"
             onClick={() => emblaApi?.scrollPrev()}

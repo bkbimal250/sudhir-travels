@@ -28,7 +28,7 @@ export function EnquiryErrorAlert({
       aria-live="assertive"
       className={
         error.outcomeUncertain
-          ? 'rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 space-y-3 text-xs sm:text-sm'
+          ? 'rounded-lg border border-heritage-saffron/55 bg-heritage-ivory p-4 space-y-3 text-xs sm:text-sm'
           : 'rounded-lg border border-destructive/40 bg-destructive/10 p-4 space-y-3 text-xs sm:text-sm'
       }
     >
@@ -36,7 +36,7 @@ export function EnquiryErrorAlert({
         <AlertTriangle
           className={
             error.outcomeUncertain
-              ? 'h-4 w-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5'
+              ? 'h-4 w-4 text-heritage-terracotta shrink-0 mt-0.5'
               : 'h-4 w-4 text-destructive shrink-0 mt-0.5'
           }
           aria-hidden="true"
@@ -49,7 +49,7 @@ export function EnquiryErrorAlert({
           </p>
           <p className="text-muted-foreground leading-relaxed">{error.message}</p>
           {error.outcomeUncertain && (
-            <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300 leading-relaxed">
+            <p className="text-[11px] font-medium text-heritage-terracotta leading-relaxed">
               Your previous attempt may already have been received before the connection dropped.
               Please retry only if you wish to resend, or share your enquiry on WhatsApp to avoid
               duplicate entries.

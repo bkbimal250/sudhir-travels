@@ -94,7 +94,7 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
           setIsPaused(false);
         }
       }}
-      className="relative w-full min-h-[560px] sm:min-h-[600px] lg:min-h-[700px] overflow-hidden bg-[#101C29] text-white"
+      className="relative w-full min-h-[500px] sm:min-h-[540px] lg:min-h-[600px] overflow-hidden bg-navy text-white"
     >
       {/* Background Embla Image Carousel */}
       <div className="absolute inset-0 overflow-hidden" ref={emblaRef}>
@@ -102,7 +102,7 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
           {heroSlides.map((slide, index) => (
             <div
               key={slide.id}
-              className="relative flex-[0_0_100%] h-full min-h-[560px] sm:min-h-[600px] lg:min-h-[700px]"
+              className="relative flex-[0_0_100%] h-full min-h-[500px] sm:min-h-[540px] lg:min-h-[600px]"
             >
               <SafeImage
                 src={slide.image}
@@ -118,18 +118,18 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
         </div>
       </div>
 
-      {/* Measured Scrim for Guaranteed WCAG AA Legibility */}
+      {/* Measured Midnight Navy Scrim for Guaranteed WCAG AA Legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/82 via-black/52 to-black/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/58 to-navy/20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy/80 to-transparent"
       />
 
       {/* Foreground Hero Content */}
-      <Container className="relative z-10 flex min-h-[560px] sm:min-h-[600px] lg:min-h-[700px] flex-col justify-end pt-32 sm:pt-36 pb-16 sm:pb-24">
+      <Container className="relative z-10 flex min-h-[500px] sm:min-h-[540px] lg:min-h-[600px] flex-col justify-end pt-16 sm:pt-20 pb-16 sm:pb-24">
         {activeSlide && (
           <motion.div
             key={activeSlide.id}
@@ -138,19 +138,19 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl space-y-5"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-amber-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-heritage-gold">
               {activeSlide.eyebrow}
             </p>
 
-            <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.85rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+            <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
               {activeSlide.title}
             </h1>
 
-            <p className="font-devanagari text-base sm:text-lg text-amber-100/95">
+            <p className="font-devanagari text-base sm:text-lg text-heritage-ivory">
               {activeSlide.hindiSubtitle}
             </p>
 
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-[58ch]">
+            <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-[58ch]">
               {activeSlide.description}
             </p>
 
@@ -170,7 +170,7 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/40 text-white hover:bg-white/15 hover:text-white"
+                className="border-white/40 bg-navy/35 text-white hover:bg-white/15 hover:text-white hover:border-white/60"
               >
                 <Link href="/tours">Explore All 20 Tours</Link>
               </Button>
@@ -180,8 +180,8 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
 
         {/* Carousel Controls & Active Location Label */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5">
-          <div className="flex items-center gap-2 text-xs text-white/85">
-            <MapPin className="h-3.5 w-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs text-white/90">
+            <MapPin className="h-3.5 w-3.5 text-heritage-gold shrink-0" aria-hidden="true" />
             <span>{activeSlide?.locationLabel}</span>
           </div>
 
@@ -200,8 +200,8 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
                   className={cn(
                     'h-1.5 rounded-sm transition-all duration-200 cursor-pointer',
                     selectedIndex === idx
-                      ? 'w-8 bg-amber-300'
-                      : 'w-3 bg-white/40 hover:bg-white/70'
+                      ? 'w-8 bg-heritage-gold'
+                      : 'w-3 bg-white/40 hover:bg-white/75'
                   )}
                 />
               ))}
@@ -212,7 +212,7 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
                 type="button"
                 aria-label="Previous hero slide"
                 onClick={() => handleManualNav(() => emblaApi?.scrollPrev())}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-black/30 text-white hover:bg-black/55 transition-colors cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-navy/45 text-white hover:bg-navy/75 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -220,7 +220,7 @@ export function HeroCarouselSection({ onPlanTrip }: HeroCarouselSectionProps) {
                 type="button"
                 aria-label="Next hero slide"
                 onClick={() => handleManualNav(() => emblaApi?.scrollNext())}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-black/30 text-white hover:bg-black/55 transition-colors cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/25 bg-navy/45 text-white hover:bg-navy/75 transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>

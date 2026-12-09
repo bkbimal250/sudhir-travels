@@ -89,7 +89,7 @@ export default function ExploreIndiaPage() {
             <Heading variant="h1" as="h1">
               Explore Incredible India — 28 States, 8 Union Territories &amp; 20 Curated Circuits
             </Heading>
-            <p className="font-devanagari text-base text-secondary-accent dark:text-accent">
+            <p className="font-devanagari text-base font-medium text-heritage-terracotta">
               अतुल्य भारत दर्शन — झारखण्ड से सम्पूर्ण भारत के तीर्थ, धरोहर, पर्वत, वन्यजीव और समुद्र तटों की आत्मीय यात्रा।
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -129,7 +129,7 @@ export default function ExploreIndiaPage() {
                 <Link
                   key={cat.slug}
                   href={`/${cat.slug}`}
-                  className="group flex flex-col justify-between overflow-hidden rounded-lg border border-border bg-surface-elevated hover:border-primary/40 transition-colors"
+                  className="group flex flex-col justify-between overflow-hidden rounded-lg border border-border bg-card shadow-xs hover:border-primary/45 transition-colors"
                 >
                   <div>
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
@@ -142,10 +142,10 @@ export default function ExploreIndiaPage() {
                       />
                     </div>
                     <div className="p-5 space-y-1.5">
-                      <p className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                      <p className="font-devanagari text-xs font-medium text-heritage-terracotta">
                         {cat.hindiTitle}
                       </p>
-                      <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                      <h3 className="font-sans text-lg font-bold text-foreground group-hover:text-primary transition-colors">
                         {cat.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2">
@@ -180,10 +180,10 @@ export default function ExploreIndiaPage() {
             {regions.map((reg) => (
               <Card key={reg.zone} variant="elevated" padding="md" className="space-y-3">
                 <div className="flex items-baseline justify-between gap-2 border-b border-border pb-2">
-                  <h3 className="font-display text-xl font-semibold text-foreground">
+                  <h3 className="font-sans text-xl font-bold text-foreground">
                     {reg.zone}
                   </h3>
-                  <span className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                  <span className="font-devanagari text-xs font-medium text-heritage-terracotta">
                     {reg.hindiZone}
                   </span>
                 </div>
@@ -241,12 +241,12 @@ export default function ExploreIndiaPage() {
               <Link
                 key={dest.id}
                 href={`/destinations/${dest.slug}`}
-                className="flex flex-col justify-between gap-1 rounded-md border border-border bg-surface-elevated p-3.5 hover:border-primary/40 transition-colors"
+                className="flex flex-col justify-between gap-1 rounded-md border border-border bg-card p-3.5 shadow-xs hover:border-primary/45 transition-colors"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-foreground">
+                  <span className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-foreground">
                     <MapPin
-                      className="h-3.5 w-3.5 text-secondary-accent dark:text-accent shrink-0"
+                      className="h-3.5 w-3.5 text-heritage-terracotta shrink-0"
                       aria-hidden="true"
                     />
                     {dest.name}

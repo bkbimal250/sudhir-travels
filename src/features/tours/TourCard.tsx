@@ -60,7 +60,7 @@ export function TourCard({ tour, viewMode, headingAs = 'h2' }: TourCardProps) {
       variant="elevated"
       padding="none"
       className={cn(
-        'overflow-hidden flex',
+        'overflow-hidden flex transition-colors hover:border-primary/45',
         viewMode === 'list' ? 'flex-col md:flex-row' : 'flex-col'
       )}
     >
@@ -91,7 +91,7 @@ export function TourCard({ tour, viewMode, headingAs = 'h2' }: TourCardProps) {
         <div className="space-y-3">
           {/* Unboxed Top Metadata Line */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-            <span className="font-medium text-secondary-accent dark:text-accent">
+            <span className="font-semibold text-heritage-terracotta">
               {primaryCategory}
             </span>
             <span aria-hidden="true">·</span>
@@ -104,7 +104,7 @@ export function TourCard({ tour, viewMode, headingAs = 'h2' }: TourCardProps) {
 
           {/* Title & Departure */}
           <div className="space-y-1">
-            <HeadingTag className="font-display text-lg sm:text-xl font-semibold text-foreground leading-snug">
+            <HeadingTag className="font-sans text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug">
               <Link
                 href={`/tours/${tour.slug}`}
                 className="hover:text-primary transition-colors"
@@ -114,7 +114,7 @@ export function TourCard({ tour, viewMode, headingAs = 'h2' }: TourCardProps) {
             </HeadingTag>
             <p className="font-devanagari text-xs text-muted-foreground">{tour.hindiTitle}</p>
             <p className="flex items-start gap-1.5 text-xs text-muted-foreground pt-0.5 min-w-0">
-              <MapPin className="h-3.5 w-3.5 text-secondary-accent dark:text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-heritage-terracotta shrink-0 mt-0.5" aria-hidden="true" />
               <span className="min-w-0 break-words">
                 Proposed Departure: {tour.primaryDepartureCity} · Join: {tour.proposedJoiningPoint}
               </span>

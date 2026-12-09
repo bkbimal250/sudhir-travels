@@ -57,7 +57,7 @@ export function TravelInterestsSection({
               key={interest.id}
               type="button"
               onClick={() => onSelectInterestFilter(interest.region, interest.category)}
-              className="group text-left rounded-lg border border-border bg-card overflow-hidden transition-colors hover:border-border-strong cursor-pointer flex flex-col"
+              className="group text-left rounded-lg border border-border bg-card overflow-hidden shadow-xs transition-all hover:border-primary/45 hover:shadow-sm cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                 <SafeImage
@@ -70,10 +70,10 @@ export function TravelInterestsSection({
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div className="space-y-1.5">
-                  <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-sans text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
                     {interest.title}
                   </h3>
-                  <p className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                  <p className="font-devanagari text-xs font-medium text-heritage-terracotta">
                     {interest.hindiTitle}
                   </p>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1">
@@ -216,7 +216,7 @@ export function PopularPackagesSection({
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
                     aria-label={`Preview photo of ${tour.title}`}
-                    className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-black/70 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-black/85 transition-colors cursor-pointer"
+                    className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-navy/80 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-navy transition-colors cursor-pointer"
                   >
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Preview</span>
@@ -247,7 +247,7 @@ export function PopularPackagesSection({
                         {tour.title}
                       </Link>
                     </CardTitle>
-                    <p className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                    <p className="font-devanagari text-xs font-medium text-heritage-terracotta">
                       {tour.hindiTitle}
                     </p>
                   </CardHeader>
@@ -345,18 +345,18 @@ export function RegionalDiscoverySection({
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-white flex items-baseline justify-between gap-2">
                   <span className="font-display text-xl font-semibold">{item.zone}</span>
-                  <span className="font-devanagari text-xs text-amber-200">{item.hindiZone}</span>
+                  <span className="font-devanagari text-xs text-heritage-gold">{item.hindiZone}</span>
                 </div>
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <p className="text-xs text-muted-foreground">{item.keyStates}</p>
-                  <h3 className="font-display text-lg font-semibold text-foreground leading-snug">
+                  <h3 className="font-sans text-lg font-semibold text-foreground leading-snug">
                     {item.headline}
                   </h3>
                 </div>

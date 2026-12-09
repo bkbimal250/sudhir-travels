@@ -19,11 +19,11 @@ const DrawerContent = React.forwardRef<
   DrawerContentProps
 >(({ side = 'right', className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-[2px]" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed inset-y-0 z-50 flex w-full max-w-md flex-col border-border bg-surface-elevated p-6 text-foreground shadow-xl focus:outline-none overflow-y-auto',
+        'fixed inset-y-0 z-50 flex w-full max-w-md flex-col border-border bg-card p-6 text-foreground shadow-xl focus:outline-none overflow-y-auto',
         side === 'right' ? 'right-0 border-l' : 'left-0 border-r',
         className
       )}
@@ -54,7 +54,7 @@ const DrawerTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn('font-display text-2xl font-semibold', className)}
+    className={cn('font-sans text-xl sm:text-2xl font-bold tracking-tight', className)}
     {...props}
   />
 ));

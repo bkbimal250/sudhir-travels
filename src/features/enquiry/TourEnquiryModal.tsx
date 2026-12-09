@@ -222,7 +222,7 @@ export function TourEnquiryModal({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="w-[calc(100vw-1.5rem)] max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
           <DialogHeader>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-heritage-terracotta">
               Package-Specific Enquiry Modal · Price {tour.pricingStatus}
             </p>
             <DialogTitle>{tour.title}</DialogTitle>

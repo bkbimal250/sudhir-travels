@@ -79,7 +79,7 @@ export default function ContactPage() {
           <Heading variant="h1" as="h1">
             Contact {BRAND.name}
           </Heading>
-          <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+          <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
             रांची, झारखण्ड से सम्पूर्ण भारत यात्रा हेतु सीधे फ़ोन या व्हाट्सएप द्वारा संपर्क करें।
           </p>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -97,7 +97,7 @@ export default function ContactPage() {
                 <Heading variant="eyebrow" as="p">
                   Confirmed Desk Information
                 </Heading>
-                <h2 className="font-display text-xl font-semibold text-foreground">
+                <h2 className="font-sans text-xl font-bold text-foreground">
                   {BRAND.name} ({BRAND.management})
                 </h2>
               </div>
@@ -105,7 +105,7 @@ export default function ContactPage() {
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                    className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
@@ -121,7 +121,7 @@ export default function ContactPage() {
 
                 <div className="flex items-start gap-3">
                   <Phone
-                    className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                    className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
@@ -137,7 +137,7 @@ export default function ContactPage() {
 
                 <div className="flex items-start gap-3">
                   <MessageCircle
-                    className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                    className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
@@ -155,7 +155,7 @@ export default function ContactPage() {
 
                 <div className="flex items-start gap-3">
                   <Clock
-                    className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                    className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div>
@@ -185,8 +185,8 @@ export default function ContactPage() {
               </div>
             </Card>
 
-            <Card variant="subtle" padding="md" className="space-y-3">
-              <h3 className="font-display text-lg font-semibold text-foreground">
+            <Card variant="heritage" padding="md" className="space-y-3">
+              <h3 className="font-display text-lg font-semibold text-navy">
                 Planning Multiple Destinations?
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

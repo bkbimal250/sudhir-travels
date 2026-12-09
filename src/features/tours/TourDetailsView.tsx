@@ -182,7 +182,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
           {/* 3. Tour Identity Header */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
-              <span className="font-semibold text-secondary-accent dark:text-accent">
+              <span className="font-semibold text-heritage-terracotta">
                 {tour.categories.join(' · ')}
               </span>
               <span aria-hidden="true">·</span>
@@ -193,10 +193,10 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="space-y-1.5 max-w-3xl">
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] tracking-[-0.015em] text-foreground">
+                <h1 className="font-sans text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-[1.12] tracking-[-0.02em] text-foreground">
                   {tour.title}
                 </h1>
-                <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+                <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
                   {tour.hindiTitle}
                 </p>
               </div>
@@ -253,7 +253,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
           {/* 4. Quick Facility Overview */}
           <div
             aria-label="Quick facility overview"
-            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 rounded-lg border border-border bg-surface-elevated p-4"
+            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 rounded-lg border border-border bg-card p-4 shadow-xs"
           >
             <div className="space-y-1 min-w-0">
               <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -333,7 +333,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
       {/* 5. Sticky Section Navigation */}
       <nav
         aria-label="Tour package sections"
-        className="sticky top-16 z-30 border-y border-border bg-background/95 backdrop-blur-md"
+        className="sticky top-16 lg:top-[97px] z-30 border-y border-border bg-card/95 backdrop-blur-md shadow-xs"
       >
         <Container>
           <div className="flex items-center gap-1 overflow-x-auto py-2.5 no-scrollbar">
@@ -366,7 +366,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
             {/* LEFT COLUMN: Rich Information Sections (8 cols) */}
             <div className="lg:col-span-8 space-y-14 min-w-0">
               {/* SECTION: OVERVIEW */}
-              <section id="overview" className="scroll-mt-32 space-y-5">
+              <section id="overview" className="scroll-mt-32 lg:scroll-mt-40 space-y-5">
                 <div className="space-y-2">
                   <Heading variant="eyebrow" as="p">
                     Overview &amp; Suitability
@@ -381,7 +381,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                 </p>
 
                 <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface p-4 text-xs sm:text-sm text-muted-foreground">
-                  <Info className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <Info className="h-4 w-4 text-heritage-terracotta shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{tour.illustrativeDisclaimer}</span>
                 </div>
 
@@ -470,7 +470,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
               </section>
 
               {/* SECTION: HIGHLIGHTS */}
-              <section id="highlights" className="scroll-mt-32 space-y-6 border-t border-border pt-10">
+              <section id="highlights" className="scroll-mt-32 lg:scroll-mt-40 space-y-6 border-t border-border pt-10">
                 <div className="space-y-2">
                   <Heading variant="eyebrow" as="p">
                     Experiences &amp; Landmarks
@@ -481,14 +481,14 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                 </div>
 
                 <div className="space-y-2.5">
-                  <h3 className="font-display text-lg font-semibold text-foreground">
+                  <h3 className="font-sans text-lg font-bold text-foreground">
                     Top Experiences
                   </h3>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-muted-foreground">
                     {tour.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 rounded-md border border-border bg-surface/60 p-3.5"
+                        className="flex items-start gap-2 rounded-md border border-border bg-card p-3.5"
                       >
                         <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
@@ -499,13 +499,13 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
                   <div className="space-y-2">
-                    <h3 className="font-display text-lg font-semibold text-foreground">
+                    <h3 className="font-sans text-lg font-bold text-foreground">
                       Major Destinations Covered
                     </h3>
                     <ul className="space-y-1.5 text-sm text-muted-foreground">
                       {tour.destinations.map((dest) => (
                         <li key={dest} className="flex items-center gap-2">
-                          <MapPin className="h-3.5 w-3.5 text-secondary-accent dark:text-accent shrink-0" aria-hidden="true" />
+                          <MapPin className="h-3.5 w-3.5 text-heritage-terracotta shrink-0" aria-hidden="true" />
                           <span>{dest}</span>
                         </li>
                       ))}
@@ -513,7 +513,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="font-display text-lg font-semibold text-foreground">
+                    <h3 className="font-sans text-lg font-bold text-foreground">
                       Historical, Cultural &amp; Scenic Attractions
                     </h3>
                     <ul className="space-y-1 text-xs sm:text-sm text-muted-foreground">
@@ -556,7 +556,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <Card variant="subtle" padding="md" className="space-y-3">
-                    <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
+                    <h3 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
                       <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
                       Important Travel Instructions
                     </h3>
@@ -568,7 +568,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                   </Card>
 
                   <Card variant="subtle" padding="md" className="space-y-3">
-                    <h3 className="font-display text-lg font-semibold text-foreground">
+                    <h3 className="font-sans text-lg font-bold text-foreground">
                       Packing Recommendations
                     </h3>
                     <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
@@ -580,7 +580,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                 </div>
 
                 <Card variant="elevated" padding="md" className="space-y-2.5">
-                  <h3 className="font-display text-lg font-semibold text-foreground">
+                  <h3 className="font-sans text-lg font-bold text-foreground">
                     Confirmation &amp; Cancellation Policy (Domestic Tours)
                   </h3>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -595,7 +595,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
               </section>
 
               {/* SECTION: FAQS */}
-              <section id="faqs" className="scroll-mt-32 space-y-5 border-t border-border pt-10">
+              <section id="faqs" className="scroll-mt-32 lg:scroll-mt-40 space-y-5 border-t border-border pt-10">
                 <div className="space-y-2">
                   <Heading variant="eyebrow" as="p">
                     Package Clarity
@@ -605,7 +605,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                   </Heading>
                 </div>
 
-                <div className="divide-y divide-border rounded-lg border border-border bg-surface-elevated">
+                <div className="divide-y divide-border rounded-lg border border-border bg-card shadow-xs">
                   {tour.faqs.map((faq) => {
                     const isOpen = openFaqId === faq.id;
                     return (
@@ -616,7 +616,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
                           onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
                           className="flex w-full items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-surface/60 transition-colors cursor-pointer"
                         >
-                          <span className="font-display text-base font-semibold text-foreground">
+                          <span className="font-sans text-base font-semibold text-foreground">
                             {faq.question}
                           </span>
                           <ChevronDown
@@ -640,7 +640,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
             </div>
 
             {/* RIGHT COLUMN: 7. Desktop Sticky Enquiry Sidebar (4 cols) */}
-            <div className="lg:col-span-4 lg:sticky lg:top-32">
+            <div className="lg:col-span-4 lg:sticky lg:top-[156px]">
               <TourCallbackSidebar tour={tour} />
             </div>
           </div>
@@ -678,7 +678,7 @@ export function TourDetailsView({ tour }: TourDetailsViewProps) {
       {/* 8. Mobile Sticky Bottom Action Bar (Call · WhatsApp · Enquire) */}
       <div
         aria-label="Mobile quick actions"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-surface-elevated/95 backdrop-blur-md px-3 py-2 shadow-lg"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-card/95 backdrop-blur-md px-3 py-2 shadow-md"
       >
         <div className="mx-auto grid max-w-lg grid-cols-3 gap-2">
           <Button asChild variant="outline" size="sm" className="h-10 px-2 sm:px-3.5">

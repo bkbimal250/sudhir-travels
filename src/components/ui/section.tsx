@@ -27,17 +27,21 @@ export function Container({
   return <div className={cn(containerVariants({ width }), className)} {...props} />;
 }
 
-const sectionVariants = cva('w-full border-b border-border/60 last:border-b-0', {
+const sectionVariants = cva('w-full border-b border-border last:border-b-0', {
   variants: {
     spacing: {
-      compact: 'py-10 sm:py-12',
-      default: 'py-14 sm:py-20',
-      spacious: 'py-20 sm:py-28',
+      compact: 'py-[var(--section-py-compact)]',
+      default: 'py-[var(--section-py-default)]',
+      spacious: 'py-[var(--section-py-spacious)]',
     },
     surface: {
       canvas: 'bg-background text-foreground',
+      white: 'bg-card text-foreground',
       subtle: 'bg-surface text-foreground',
-      primary: 'bg-primary text-primary-foreground',
+      heritage: 'bg-heritage-ivory text-navy',
+      terracotta: 'bg-heritage-terracotta text-heritage-ivory border-heritage-terracotta',
+      navy: 'bg-navy text-navy-foreground border-navy',
+      primary: 'bg-primary text-primary-foreground border-primary',
     },
   },
   defaultVariants: {

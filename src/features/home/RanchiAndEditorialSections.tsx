@@ -49,7 +49,7 @@ export function RanchiDeparturesSection({ onPlanTrip }: RanchiEditorialProps) {
           </Button>
         </div>
 
-        <div className="divide-y divide-border rounded-lg border border-border bg-surface-elevated">
+        <div className="divide-y divide-border rounded-lg border border-border bg-card shadow-xs">
           {ranchiDepartures.map((dep) => (
             <div
               key={dep.id}
@@ -57,7 +57,7 @@ export function RanchiDeparturesSection({ onPlanTrip }: RanchiEditorialProps) {
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1 font-medium text-secondary-accent dark:text-accent">
+                  <span className="inline-flex items-center gap-1 font-semibold text-heritage-terracotta">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     Ranchi Departure
                   </span>
@@ -69,7 +69,7 @@ export function RanchiDeparturesSection({ onPlanTrip }: RanchiEditorialProps) {
                     {dep.departureSchedule}
                   </span>
                 </div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-foreground">
+                <h3 className="font-sans text-lg sm:text-xl font-semibold text-foreground">
                   <Link
                     href={`/tours/${dep.tourSlug}`}
                     className="hover:text-primary transition-colors"
@@ -106,13 +106,13 @@ export function FeaturedEditorialSection({ onPlanTrip }: RanchiEditorialProps) {
   const northeastTour = getTourBySlug('assam-meghalaya-discovery');
 
   return (
-    <Section id="featured" spacing="default" surface="subtle">
+    <Section id="featured" spacing="default" surface="heritage">
       <Container className="space-y-16">
         {/* Editorial Feature 1: Jharkhand Home Plateau */}
         {jharkhandTour && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-muted">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-heritage-gold/45 bg-muted shadow-sm">
                 <SafeImage
                   src={jharkhandTour.featuredImage.image}
                   alt={jharkhandTour.featuredImage.alt}
@@ -124,13 +124,13 @@ export function FeaturedEditorialSection({ onPlanTrip }: RanchiEditorialProps) {
             </div>
 
             <div className="lg:col-span-6 space-y-4">
-              <Heading variant="eyebrow" as="p">
+              <Heading variant="eyebrow" tone="heritage" as="p">
                 Featured Destination Editorial · Home State
               </Heading>
-              <Heading variant="h2" as="h2">
+              <Heading variant="h2" tone="heritage" as="h2">
                 {jharkhandTour.title}: Our Ranchi Backyard
               </Heading>
-              <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+              <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
                 {jharkhandTour.hindiTitle}
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -155,9 +155,9 @@ export function FeaturedEditorialSection({ onPlanTrip }: RanchiEditorialProps) {
 
         {/* Editorial Feature 2: Northeast Rivers */}
         {northeastTour && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8 border-t border-border">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8 border-t border-heritage-gold/40">
             <div className="lg:col-span-6 lg:order-2">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-muted">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-heritage-gold/45 bg-muted shadow-sm">
                 <SafeImage
                   src={northeastTour.featuredImage.image}
                   alt={northeastTour.featuredImage.alt}
@@ -169,13 +169,13 @@ export function FeaturedEditorialSection({ onPlanTrip }: RanchiEditorialProps) {
             </div>
 
             <div className="lg:col-span-6 lg:order-1 space-y-4">
-              <Heading variant="eyebrow" as="p">
+              <Heading variant="eyebrow" tone="heritage" as="p">
                 Featured Destination Editorial · Northeast India
               </Heading>
-              <Heading variant="h2" as="h2">
+              <Heading variant="h2" tone="heritage" as="h2">
                 {northeastTour.title}
               </Heading>
-              <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+              <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
                 {northeastTour.hindiTitle}
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -221,11 +221,11 @@ export function WhyChooseSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {WHY_CHOOSE_PILLARS.map((pillar) => (
-            <Card key={pillar.index} variant="subtle" padding="md" className="space-y-3">
-              <span className="font-display text-2xl font-semibold text-secondary-accent dark:text-accent tabular-nums block">
+            <Card key={pillar.index} variant="elevated" padding="md" className="space-y-3">
+              <span className="font-display text-2xl font-bold text-heritage-terracotta tabular-nums block">
                 {pillar.index}.
               </span>
-              <h3 className="font-display text-lg font-semibold text-foreground">
+              <h3 className="font-sans text-lg font-semibold text-foreground">
                 {pillar.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -270,12 +270,12 @@ export function EnquiryProcessSection({ onPlanTrip }: RanchiEditorialProps) {
           {ENQUIRY_STEPS.map((item) => (
             <div
               key={item.step}
-              className="rounded-lg border border-border bg-surface-elevated p-6 space-y-2.5"
+              className="rounded-lg border border-border bg-card p-6 shadow-xs space-y-2.5"
             >
-              <p className="text-xs font-semibold tracking-wider text-secondary-accent dark:text-accent tabular-nums">
+              <p className="text-xs font-semibold tracking-wider text-primary tabular-nums">
                 Step {item.step}
               </p>
-              <h3 className="font-display text-lg font-semibold text-foreground">
+              <h3 className="font-sans text-lg font-semibold text-foreground">
                 {item.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">

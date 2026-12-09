@@ -8,8 +8,9 @@ const cardVariants = cva(
     variants: {
       variant: {
         default: 'bg-card border border-border',
-        elevated: 'bg-surface-elevated border border-border shadow-sm',
+        elevated: 'bg-card border border-border shadow-sm',
         subtle: 'bg-surface border border-border',
+        heritage: 'bg-heritage-ivory border border-heritage-gold/45 text-navy shadow-xs',
         outline: 'bg-transparent border border-border-strong',
       },
       padding: {
@@ -55,7 +56,7 @@ const CardTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn('font-display text-xl font-semibold leading-snug', className)}
+    className={cn('font-sans text-xl font-semibold leading-snug', className)}
     {...props}
   />
 ));

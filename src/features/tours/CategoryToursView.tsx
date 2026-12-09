@@ -77,13 +77,13 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] tracking-[-0.015em] text-foreground">
                 {config.title}
               </h1>
-              <p className="font-devanagari text-base sm:text-lg text-secondary-accent dark:text-accent">
+              <p className="font-devanagari text-base sm:text-lg font-medium text-heritage-terracotta">
                 {config.hindiTitle}
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {config.description}
               </p>
-              <p className="font-devanagari text-xs sm:text-sm text-muted-foreground border-l-2 border-accent pl-3 py-0.5">
+              <p className="font-devanagari text-xs sm:text-sm text-navy rounded-md border border-heritage-gold/45 bg-heritage-ivory px-3.5 py-2">
                 {config.hindiSummary}
               </p>
 
@@ -163,14 +163,14 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
       {/* Ranchi Desk Planning Note & FAQs */}
       <Section spacing="default" surface="canvas">
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <Card variant="elevated" padding="lg" className="lg:col-span-5 space-y-4">
-            <Heading variant="eyebrow" as="p">
+          <Card variant="heritage" padding="lg" className="lg:col-span-5 space-y-4">
+            <Heading variant="eyebrow" tone="heritage" as="p">
               Ranchi Coordination Notes
             </Heading>
-            <h2 className="font-display text-2xl font-semibold text-foreground">
+            <h2 className="font-display text-2xl font-semibold text-navy">
               Planning Tips from Our MSR Desk
             </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm text-navy/85 leading-relaxed">
               {config.ranchiPlanningNote}
             </p>
             <ul className="space-y-2.5 border-t border-border pt-4 text-xs sm:text-sm text-muted-foreground">
@@ -206,7 +206,7 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
               </Heading>
             </div>
 
-            <div className="divide-y divide-border rounded-lg border border-border bg-surface-elevated">
+            <div className="divide-y divide-border rounded-lg border border-border bg-card shadow-xs">
               {config.faqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (
@@ -217,7 +217,7 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
                       onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
                       className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer hover:bg-surface/60 transition-colors"
                     >
-                      <span className="font-display text-base font-semibold text-foreground">
+                      <span className="font-sans text-base font-semibold text-foreground">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -244,7 +244,7 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
       {/* Cross-Category Switcher */}
       <Section spacing="compact" surface="subtle">
         <Container className="space-y-4">
-          <h2 className="font-display text-xl font-semibold text-foreground">
+          <h2 className="font-sans text-xl font-bold text-foreground">
             Browse Other Indian Travel Categories
           </h2>
           <div className="flex flex-wrap gap-2.5">
@@ -258,7 +258,7 @@ export function CategoryToursView({ config, tours }: CategoryToursViewProps) {
                     'rounded-md border px-3.5 py-2 text-xs font-medium transition-colors',
                     isCurrent
                       ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-surface-elevated text-foreground hover:border-primary/40'
+                      : 'border-border bg-card text-foreground hover:border-primary/45'
                   )}
                 >
                   {cat.title}

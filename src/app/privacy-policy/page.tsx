@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: `Provisional Privacy Policy | ${BRAND.name} (Ranchi, Jharkhand)`,
   description:
-    'Provisional privacy overview explaining how browser enquiries, theme preferences, and WhatsApp/telephone conversations are handled by No.1 Tour & Travels.',
+    'Provisional privacy overview explaining how browser enquiries, session data, and WhatsApp/telephone conversations are handled by No.1 Tour & Travels.',
   alternates: {
     canonical: '/privacy-policy',
   },
@@ -37,9 +37,9 @@ const SECTIONS: PolicySectionItem[] = [
     ],
   },
   {
-    heading: 'Local Browser Theme Storage',
+    heading: 'No Advertising Trackers or Persistent Accounts',
     body: [
-      'A lightweight browser storage setting (`ntt-theme`) remembers only whether you prefer the Incredible India (light) or Royal Midnight (dark) visual theme between page visits. No advertising tracking profiles or third-party ad networks are loaded.',
+      'No third-party advertising networks, behavioral tracking profiles, or persistent user login cookies are loaded on this website. Details entered into enquiry or custom-tour forms are transmitted only when you explicitly click submit or open WhatsApp.',
     ],
   },
   {
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
         title="Privacy Policy (Provisional)"
         hindiTitle="अस्थायी गोपनीयता नीति — प्रबंधन अनुमोदन के अधीन"
         eyebrow="Provisional Privacy Overview · Subject to MSR Management Approval"
-        summary="Transparent explanation of how frontend enquiry forms, browser theme settings, and direct WhatsApp/phone conversations work on this website."
+        summary="Transparent explanation of how frontend enquiry forms, browser privacy, and direct WhatsApp/phone conversations work on this website."
         sections={SECTIONS}
       />
     </>

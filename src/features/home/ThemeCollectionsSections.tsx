@@ -41,18 +41,18 @@ export function PilgrimageSection({ onPlanTrip }: SectionActionProps) {
   const kashiTour = getTourBySlug('kashi-ayodhya-prayagraj');
 
   return (
-    <Section id="pilgrimage" spacing="default" surface="subtle">
+    <Section id="pilgrimage" spacing="default" surface="heritage">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
-              <Heading variant="eyebrow" as="p">
+              <Heading variant="eyebrow" tone="heritage" as="p">
                 Spiritual &amp; Pilgrimage Journeys
               </Heading>
-              <Heading variant="h2" as="h2">
+              <Heading variant="h2" tone="heritage" as="h2">
                 Sacred riverfronts and temple yatras with unhurried care
               </Heading>
-              <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+              <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
                 चार धाम, काशी, अयोध्या, प्रयागराज एवं ज्योतिर्लिंग की श्रद्धापूर्ण पारिवारिक यात्रा।
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -62,16 +62,16 @@ export function PilgrimageSection({ onPlanTrip }: SectionActionProps) {
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-border pt-5">
+            <div className="space-y-3 border-t border-heritage-gold/40 pt-5">
               {pilgrimageTours.map((tour) => {
                 if (!tour) return null;
                 return (
                   <div
                     key={tour.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-border bg-surface-elevated p-4"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-heritage-gold/35 bg-card p-4 shadow-xs"
                   >
                     <div className="space-y-0.5">
-                      <h3 className="font-display text-base font-semibold text-foreground">
+                      <h3 className="font-sans text-base font-semibold text-foreground">
                         <Link
                           href={`/tours/${tour.slug}`}
                           className="hover:text-primary transition-colors"
@@ -91,7 +91,7 @@ export function PilgrimageSection({ onPlanTrip }: SectionActionProps) {
                     </div>
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="heritage"
                       size="sm"
                       onClick={() => onPlanTrip(tour.title, tour.region)}
                     >
@@ -105,7 +105,7 @@ export function PilgrimageSection({ onPlanTrip }: SectionActionProps) {
 
           <div className="lg:col-span-6">
             {kashiTour && (
-              <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[460px] w-full overflow-hidden rounded-lg border border-border bg-muted">
+              <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[460px] w-full overflow-hidden rounded-lg border border-heritage-gold/45 bg-muted shadow-sm">
                 <SafeImage
                   src={kashiTour.featuredImage.image}
                   alt={kashiTour.featuredImage.alt}
@@ -115,10 +115,10 @@ export function PilgrimageSection({ onPlanTrip }: SectionActionProps) {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <p className="text-xs uppercase tracking-wider text-amber-200">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-heritage-gold">
                     Sacred Heartland Circuit · On Request
                   </p>
                   <p className="font-display text-xl font-semibold mt-1">
@@ -139,14 +139,14 @@ export function HeritageSection({ onPlanTrip }: SectionActionProps) {
   const goldenTriangleTour = getTourBySlug('delhi-agra-jaipur');
 
   return (
-    <Section id="heritage" spacing="default" surface="canvas">
+    <Section id="heritage" spacing="default" surface="white">
       <Container>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl space-y-2">
-            <Heading variant="eyebrow" as="p">
+            <Heading variant="eyebrow" tone="heritage" as="p">
               Historical Places &amp; Indian Heritage
             </Heading>
-            <Heading variant="h2" as="h2">
+            <Heading variant="h2" tone="heritage" as="h2">
               Stone citadels, royal lakes, and timeless architecture
             </Heading>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -157,7 +157,7 @@ export function HeritageSection({ onPlanTrip }: SectionActionProps) {
           {rajasthanTour && (
             <Button
               type="button"
-              variant="outline"
+              variant="heritage"
               size="md"
               onClick={() => onPlanTrip(rajasthanTour.title, rajasthanTour.region)}
             >
@@ -169,7 +169,7 @@ export function HeritageSection({ onPlanTrip }: SectionActionProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {rajasthanTour && (
-            <Card variant="elevated" padding="none" className="lg:col-span-7 overflow-hidden flex flex-col">
+            <Card variant="heritage" padding="none" className="lg:col-span-7 overflow-hidden flex flex-col">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
                 <SafeImage
                   src={rajasthanTour.coverImage.image}
@@ -181,7 +181,7 @@ export function HeritageSection({ onPlanTrip }: SectionActionProps) {
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs font-medium text-heritage-terracotta">
                     {rajasthanTour.state} ·{' '}
                     {formatDuration(
                       rajasthanTour.duration.days,
@@ -190,7 +190,7 @@ export function HeritageSection({ onPlanTrip }: SectionActionProps) {
                     )}{' '}
                     · Pricing: {rajasthanTour.pricingStatus}
                   </p>
-                  <h3 className="font-display text-2xl font-semibold text-foreground">
+                  <h3 className="font-display text-2xl font-semibold text-navy">
                     <Link
                       href={`/tours/${rajasthanTour.slug}`}
                       className="hover:text-primary transition-colors"
@@ -232,7 +232,7 @@ export function HeritageSection({ onPlanTrip }: SectionActionProps) {
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs font-medium text-heritage-terracotta">
                     {goldenTriangleTour.state} ·{' '}
                     {formatDuration(
                       goldenTriangleTour.duration.days,
@@ -323,10 +323,10 @@ export function LandscapesSection({ onPlanTrip }: SectionActionProps) {
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-secondary-accent dark:text-accent">
+                    <p className="text-xs font-semibold text-heritage-terracotta">
                       {tour.categories[0]}
                     </p>
-                    <h3 className="font-display text-lg font-semibold text-foreground">
+                    <h3 className="font-sans text-lg font-semibold text-foreground">
                       <Link
                         href={`/tours/${tour.slug}`}
                         className="hover:text-primary transition-colors"

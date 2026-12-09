@@ -168,7 +168,7 @@ export function GalleryPageClient() {
             <Heading variant="h1" as="h1">
               Incredible India Photo Gallery
             </Heading>
-            <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+            <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
               भारत के पावन घाट, राजसी क़िले, पर्वतीय वादियाँ, वन्यजीव एवं समुद्री तटों की झलक।
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -208,7 +208,7 @@ export function GalleryPageClient() {
                   'rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                   active
                     ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border bg-surface text-foreground hover:bg-surface-elevated'
+                    : 'border-border bg-card text-foreground hover:bg-surface'
                 )}
               >
                 {theme}
@@ -222,7 +222,7 @@ export function GalleryPageClient() {
           {visiblePhotos.map((photo, index) => (
             <div
               key={photo.id}
-              className="group overflow-hidden rounded-lg border border-border bg-surface-elevated flex flex-col justify-between"
+              className="group overflow-hidden rounded-lg border border-border bg-card shadow-xs hover:border-primary/45 transition-colors flex flex-col justify-between"
             >
               <button
                 type="button"
@@ -239,14 +239,14 @@ export function GalleryPageClient() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                 />
-                <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md bg-black/60 text-white">
+                <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy/80 text-white">
                   <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
-                  <p className="text-[11px] text-amber-200">{photo.theme}</p>
-                  <p className="font-display text-sm font-semibold truncate">{photo.title}</p>
+                  <p className="text-[11px] font-medium text-heritage-gold">{photo.theme}</p>
+                  <p className="font-sans text-sm font-bold truncate">{photo.title}</p>
                 </div>
               </button>
 

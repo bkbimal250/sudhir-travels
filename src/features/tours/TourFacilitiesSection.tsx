@@ -18,7 +18,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
       {/* SECTION: PACKAGE INCLUSIONS + CONFIRMED COMPLIMENTARY SERVICES */}
       <section
         id="inclusions"
-        className="scroll-mt-32 space-y-6 border-t border-border pt-10"
+        className="scroll-mt-32 lg:scroll-mt-40 space-y-6 border-t border-border pt-10"
       >
         <div className="space-y-2">
           <Heading variant="eyebrow" as="p">
@@ -33,7 +33,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
           {/* 1. Package Inclusions */}
           <Card variant="subtle" padding="md" className="space-y-4">
             <div className="space-y-1">
-              <h3 className="font-display text-lg font-semibold text-foreground">
+              <h3 className="font-sans text-lg font-bold text-foreground">
                 Included Facilities &amp; Services
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -46,7 +46,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
               {tour.includedFacilities.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check
-                    className="h-4 w-4 text-emerald-700 dark:text-emerald-300 shrink-0 mt-0.5"
+                    className="h-4 w-4 text-success shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -77,7 +77,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
           {/* 2. Confirmed / Proposed Complimentary Services */}
           <Card variant="elevated" padding="md" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
+              <h3 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
                 <Gift className="h-4 w-4 text-primary" aria-hidden="true" />
                 Complimentary Services
               </h3>
@@ -128,7 +128,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
       {/* SECTION: PACKAGE EXCLUSIONS + OPTIONAL PAID EXTRAS */}
       <section
         id="exclusions"
-        className="scroll-mt-32 space-y-6 border-t border-border pt-10"
+        className="scroll-mt-32 lg:scroll-mt-40 space-y-6 border-t border-border pt-10"
       >
         <div className="space-y-2">
           <Heading variant="eyebrow" as="p">
@@ -143,7 +143,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
           {/* 3. Package Exclusions */}
           <Card variant="subtle" padding="md" className="space-y-3">
             <div className="space-y-1">
-              <h3 className="font-display text-lg font-semibold text-foreground">
+              <h3 className="font-sans text-lg font-bold text-foreground">
                 Package Exclusions
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -167,14 +167,14 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
           <Card variant="elevated" padding="md" className="space-y-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
+                <h3 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
                   <Sparkles
-                    className="h-4 w-4 text-secondary-accent dark:text-accent"
+                    className="h-4 w-4 text-heritage-terracotta"
                     aria-hidden="true"
                   />
                   Optional Paid Extras
                 </h3>
-                <span className="text-[11px] font-semibold text-secondary-accent dark:text-accent">
+                <span className="text-[11px] font-semibold text-heritage-terracotta">
                   Extra Charge · On Request
                 </span>
               </div>
@@ -190,7 +190,7 @@ export function TourFacilitiesSection({ tour }: TourFacilitiesSectionProps) {
                   <li key={act} className="flex items-start gap-2">
                     <span
                       aria-hidden="true"
-                      className="text-secondary-accent dark:text-accent font-bold mt-0.5"
+                      className="text-heritage-terracotta font-bold mt-0.5"
                     >
                       +
                     </span>

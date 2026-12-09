@@ -20,7 +20,7 @@ export function FloatingContactBar() {
       <a
         href={`tel:${BRAND.contact.phoneRaw}`}
         aria-label={`Call ${BRAND.name} at ${BRAND.contact.phoneDisplay}`}
-        className="inline-flex h-11 items-center gap-2 rounded-md border border-border-strong bg-surface-elevated px-3.5 text-xs font-semibold text-foreground shadow-md hover:bg-surface transition-colors tabular-nums"
+        className="inline-flex h-11 items-center gap-2 rounded-md border border-border-strong bg-card px-3.5 text-xs font-semibold text-foreground shadow-md hover:bg-surface transition-colors tabular-nums"
       >
         <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
         <span className="hidden sm:inline">Call Desk</span>
@@ -31,7 +31,7 @@ export function FloatingContactBar() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat on WhatsApp with ${BRAND.name}`}
-        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow-md hover:opacity-92 transition-opacity"
+        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow-md hover:bg-primary-hover transition-colors"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         <span className="hidden sm:inline">WhatsApp</span>

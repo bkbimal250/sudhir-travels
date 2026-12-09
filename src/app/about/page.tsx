@@ -92,7 +92,7 @@ export default function AboutPage() {
               <Heading variant="h1" as="h1">
                 {BRAND.tagline} — Domestic Indian Travel Coordinated from Ranchi
               </Heading>
-              <p className="font-devanagari text-base sm:text-lg text-secondary-accent dark:text-accent">
+              <p className="font-devanagari text-base sm:text-lg font-medium text-heritage-terracotta">
                 {BRAND.hindiTagline} — रांची, झारखण्ड से सम्पूर्ण भारत की आत्मीय यात्रा।
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -157,10 +157,10 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {WHY_CHOOSE_PILLARS.map((pillar) => (
               <Card key={pillar.index} variant="elevated" padding="md" className="space-y-2.5">
-                <p className="font-display text-2xl font-semibold text-secondary-accent dark:text-accent tabular-nums">
+                <p className="font-display text-2xl font-semibold text-heritage-terracotta tabular-nums">
                   {pillar.index}
                 </p>
-                <h3 className="font-display text-lg font-semibold text-foreground leading-snug">
+                <h3 className="font-sans text-lg font-bold text-foreground leading-snug">
                   {pillar.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -172,11 +172,11 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4">
             <Card variant="elevated" padding="lg" className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Verified Operational Commitments
               </div>
-              <h3 className="font-display text-xl font-semibold text-foreground">
+              <h3 className="font-sans text-xl font-bold text-foreground">
                 Transparent Domestic Planning Policy
               </h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
@@ -207,12 +207,12 @@ export default function AboutPage() {
               </ul>
             </Card>
 
-            <Card id="departures" variant="elevated" padding="lg" className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+            <Card id="departures" variant="heritage" padding="lg" className="space-y-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-heritage-terracotta">
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Confirmed Desk Details
               </div>
-              <h3 className="font-display text-xl font-semibold text-foreground">
+              <h3 className="font-display text-xl font-semibold text-navy">
                 Reach Our Ranchi Coordination Desk Directly
               </h3>
               <dl className="space-y-2.5 text-sm border-t border-border pt-3">

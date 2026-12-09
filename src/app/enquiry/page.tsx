@@ -86,7 +86,7 @@ export default async function EnquiryPage({ searchParams }: EnquiryPageProps) {
             <Heading variant="h1" as="h1">
               Plan your domestic India itinerary
             </Heading>
-            <p className="font-devanagari text-base text-secondary-accent dark:text-accent">
+            <p className="font-devanagari text-base font-medium text-heritage-terracotta">
               {BRAND.hindiTagline}
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -99,7 +99,7 @@ export default async function EnquiryPage({ searchParams }: EnquiryPageProps) {
             <Card variant="subtle" padding="md" className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                  className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>
@@ -114,7 +114,7 @@ export default async function EnquiryPage({ searchParams }: EnquiryPageProps) {
 
               <div className="flex items-start gap-3">
                 <Phone
-                  className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                  className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>
@@ -132,7 +132,7 @@ export default async function EnquiryPage({ searchParams }: EnquiryPageProps) {
 
               <div className="flex items-start gap-3">
                 <MessageCircle
-                  className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0 mt-1"
+                  className="h-4 w-4 text-heritage-terracotta shrink-0 mt-1"
                   aria-hidden="true"
                 />
                 <div>

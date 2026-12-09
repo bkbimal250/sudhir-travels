@@ -48,7 +48,7 @@ export function FaqsPageClient({ groups }: FaqsPageClientProps) {
           <Heading variant="h1" as="h1">
             Frequently Asked Questions
           </Heading>
-          <p className="font-devanagari text-sm sm:text-base text-secondary-accent dark:text-accent">
+          <p className="font-devanagari text-sm sm:text-base font-medium text-heritage-terracotta">
             रांची से घरेलू भारत यात्रा, कस्टम टूर, होटल, भोजन एवं बुकिंग से जुड़े सामान्य प्रश्न।
           </p>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -62,15 +62,15 @@ export function FaqsPageClient({ groups }: FaqsPageClientProps) {
           {groups.map((group) => (
             <div key={group.category} className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-display text-xl sm:text-2xl font-semibold text-foreground">
+                <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                   {group.category}
                 </h2>
-                <span className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                <span className="font-devanagari text-xs font-medium text-heritage-terracotta">
                   {group.hindiCategory}
                 </span>
               </div>
 
-              <div className="divide-y divide-border rounded-lg border border-border bg-surface-elevated">
+              <div className="divide-y divide-border rounded-lg border border-border bg-card shadow-xs">
                 {group.items.map((item) => {
                   const isOpen = openId === item.id;
                   return (
@@ -81,7 +81,7 @@ export function FaqsPageClient({ groups }: FaqsPageClientProps) {
                         onClick={() => setOpenId(isOpen ? '' : item.id)}
                         className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer hover:bg-surface/60 transition-colors"
                       >
-                        <span className="font-display text-base font-semibold text-foreground">
+                        <span className="font-sans text-base font-semibold text-foreground">
                           {item.question}
                         </span>
                         <ChevronDown
@@ -105,12 +105,12 @@ export function FaqsPageClient({ groups }: FaqsPageClientProps) {
           ))}
         </div>
 
-        <Card variant="subtle" padding="lg" className="space-y-4">
+        <Card variant="heritage" padding="lg" className="space-y-4">
           <div className="space-y-1.5">
-            <h2 className="font-display text-xl font-semibold text-foreground">
+            <h2 className="font-display text-xl font-semibold text-navy">
               Still have a specific travel question?
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-navy/85">
               Reach our Ranchi MSR desk directly on {BRAND.contact.phoneDisplay} ({BRAND.contact.deskHours}).
             </p>
           </div>

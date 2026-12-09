@@ -204,11 +204,11 @@ export function TourCallbackSidebar({ tour }: TourCallbackSidebarProps) {
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Package Tariff
               </p>
-              <span className="text-xs font-medium text-secondary-accent dark:text-accent">
+              <span className="text-xs font-semibold text-heritage-terracotta">
                 {tour.availabilityStatus}
               </span>
             </div>
-            <p className="font-display text-2xl font-semibold text-foreground">
+            <p className="font-sans text-2xl font-bold text-foreground">
               Price {tour.pricingStatus}
             </p>
             <p className="text-xs text-muted-foreground leading-relaxed">

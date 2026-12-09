@@ -91,16 +91,16 @@ export function TourGalleryHeader({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
           />
           <div className="absolute inset-x-0 bottom-0 p-5 text-white flex items-end justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-xs text-amber-200">{primaryImage.location}</p>
-              <p className="font-display text-base lg:text-lg font-semibold truncate">
+              <p className="text-xs font-medium text-heritage-gold">{primaryImage.location}</p>
+              <p className="font-sans text-base lg:text-lg font-bold truncate">
                 {primaryImage.caption}
               </p>
             </div>
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-md bg-black/65 px-2.5 text-xs font-medium text-white shrink-0">
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-md bg-navy/80 px-2.5 text-xs font-medium text-white shrink-0">
               <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               Inspect
             </span>
@@ -128,7 +128,7 @@ export function TourGalleryHeader({
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/15 to-transparent"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-3 text-white">
                     <p className="text-[11px] font-medium leading-tight truncate">
@@ -141,9 +141,9 @@ export function TourGalleryHeader({
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(0)}
-                    className="absolute right-2.5 top-2.5 inline-flex h-8 items-center gap-1.5 rounded-md border border-white/30 bg-black/75 px-2.5 text-xs font-medium text-white hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
+                    className="absolute right-2.5 top-2.5 inline-flex h-8 items-center gap-1.5 rounded-md border border-white/25 bg-navy/85 px-2.5 text-xs font-medium text-white hover:bg-navy transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <Images className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+                    <Images className="h-3.5 w-3.5 text-heritage-gold" aria-hidden="true" />
                     <span>View all {allPhotos.length} photos</span>
                   </button>
                 )}
@@ -178,11 +178,11 @@ export function TourGalleryHeader({
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                    <p className="text-[11px] text-amber-200">{photo.location}</p>
-                    <p className="font-display text-sm font-semibold truncate">
+                    <p className="text-[11px] font-medium text-heritage-gold">{photo.location}</p>
+                    <p className="font-sans text-sm font-bold truncate">
                       {photo.caption}
                     </p>
                   </div>
@@ -194,20 +194,20 @@ export function TourGalleryHeader({
 
         {/* Mobile Controls Overlay */}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none">
-          <span className="rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white tabular-nums">
+          <span className="rounded-md bg-navy/80 px-2.5 py-1 text-[11px] font-medium text-white tabular-nums">
             {mobileIndex + 1} / {allPhotos.length}
           </span>
           <button
             type="button"
             onClick={() => setLightboxIndex(mobileIndex)}
-            className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-md bg-black/75 px-2.5 text-[11px] font-medium text-white cursor-pointer"
+            className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-md bg-navy/85 px-2.5 text-[11px] font-medium text-white cursor-pointer"
           >
-            <Images className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+            <Images className="h-3.5 w-3.5 text-heritage-gold" aria-hidden="true" />
             <span>All {allPhotos.length} Photos</span>
           </button>
         </div>
 
-        <div className="flex items-center justify-between border-t border-border bg-surface px-3 py-2">
+        <div className="flex items-center justify-between border-t border-border bg-card px-3 py-2">
           <button
             type="button"
             aria-label="Previous photo"

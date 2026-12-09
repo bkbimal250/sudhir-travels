@@ -42,10 +42,10 @@ export function EnquirySuccessDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[calc(100vw-1.5rem)] max-w-lg p-5 sm:p-6">
         <DialogHeader>
-          <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+          <div className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-success/15 text-success">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary-accent dark:text-accent">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-heritage-terracotta">
             Enquiry Recorded · {BRAND.name} ({BRAND.management})
           </p>
           <DialogTitle className="text-xl sm:text-2xl">
@@ -71,11 +71,11 @@ export function EnquirySuccessDialog({
               <button
                 type="button"
                 onClick={handleCopyRef}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
               >
                 {copiedRef ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (

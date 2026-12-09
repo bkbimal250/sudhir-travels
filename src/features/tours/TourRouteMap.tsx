@@ -32,22 +32,22 @@ function createNumberedMarkerIcon(
   const isDeparture = stop.role === 'Departure Hub';
   const isJoining = stop.role === 'Joining Point';
 
-  let bg = '#123C32';
+  let bg = '#1D4ED8';
   let fg = '#FFFFFF';
   let ring = '#FFFFFF';
 
   if (isDeparture) {
-    bg = '#E69A35';
-    fg = '#172521';
-    ring = '#123C32';
+    bg = '#E9B44C';
+    fg = '#0F172A';
+    ring = '#0F172A';
   } else if (isJoining || stop.isReturnLocation) {
-    bg = '#1D5E4F';
+    bg = '#8B3526';
     fg = '#FFFFFF';
-    ring = '#F4F1EA';
+    ring = '#FFF5E6';
   }
 
   if (isSelected) {
-    ring = '#E69A35';
+    ring = '#E9B44C';
   }
 
   const size = isSelected ? 32 : 26;
@@ -59,7 +59,7 @@ function createNumberedMarkerIcon(
       background:${bg};
       color:${fg};
       border:2.5px solid ${ring};
-      box-shadow:0 2px 6px rgba(0,0,0,0.35);
+      box-shadow:0 2px 6px rgba(15,23,42,0.35);
       display:flex;
       align-items:center;
       justify-content:center;
@@ -82,18 +82,18 @@ function createNumberedMarkerIcon(
 function buildPopupHtml(stop: EnrichedRouteStop): string {
   const landmarksMarkup =
     stop.landmarks.length > 0
-      ? `<div style="margin-top:6px;font-size:11px;color:#41504B;"><strong>Highlights / Hubs:</strong> ${escapeHtml(
+      ? `<div style="margin-top:6px;font-size:11px;color:#475569;"><strong>Highlights / Hubs:</strong> ${escapeHtml(
           stop.landmarks.join(', ')
         )}</div>`
       : '';
 
   const returnLine = stop.isReturnLocation
-    ? `<div style="margin-top:4px;font-size:11px;font-weight:600;color:#B85C38;">Return Drop-off Hub Included</div>`
+    ? `<div style="margin-top:4px;font-size:11px;font-weight:600;color:#8B3526;">Return Drop-off Hub Included</div>`
     : '';
 
   return `
-    <div style="min-width:190px;max-width:240px;font-family:var(--font-sans),system-ui,sans-serif;color:#172521;line-height:1.4;">
-      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#123C32;">
+    <div style="min-width:190px;max-width:240px;font-family:var(--font-sans),system-ui,sans-serif;color:#0F172A;line-height:1.4;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#1D4ED8;">
         Stop ${stop.order} · ${escapeHtml(stop.popupRoleLabel)}
       </div>
       <div style="font-size:14px;font-weight:700;margin-top:2px;">
@@ -101,7 +101,7 @@ function buildPopupHtml(stop: EnrichedRouteStop): string {
       </div>
       ${returnLine}
       ${landmarksMarkup}
-      <div style="margin-top:6px;font-size:10px;color:#5E6B66;">
+      <div style="margin-top:6px;font-size:10px;color:#475569;">
         Coords: ${stop.coordinates.lat.toFixed(2)}°N, ${stop.coordinates.lng.toFixed(2)}°E
       </div>
     </div>
@@ -146,20 +146,20 @@ export default function TourRouteMap({
       const style =
         seg.mode === 'ferry'
           ? {
-              color: '#0284C7',
+              color: '#0F172A',
               weight: 2.75,
               opacity: 0.9,
               dashArray: '3 7',
             }
           : seg.mode === 'air-rail'
             ? {
-                color: '#4F46E5',
+                color: '#1D4ED8',
                 weight: 2.25,
                 opacity: 0.85,
                 dashArray: '5 8',
               }
             : {
-                color: '#B85C38',
+                color: '#8B3526',
                 weight: 2.75,
                 opacity: 0.88,
                 dashArray: '8 5',
@@ -263,7 +263,7 @@ export default function TourRouteMap({
         <button
           type="button"
           onClick={handleFitBounds}
-          className="absolute right-3 top-3 z-[400] inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background/95 px-2.5 text-xs font-medium text-foreground shadow-sm hover:bg-surface transition-colors cursor-pointer"
+          className="absolute right-3 top-3 z-[400] inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card/95 px-2.5 text-xs font-medium text-foreground shadow-sm hover:bg-surface transition-colors cursor-pointer"
         >
           <Maximize2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
           Fit Full Route

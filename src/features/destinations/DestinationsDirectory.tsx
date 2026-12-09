@@ -322,10 +322,10 @@ export function DestinationsDirectory() {
                           <span aria-hidden="true">·</span>
                           <span>{item.macroZone}</span>
                         </div>
-                        <h3 className="font-display text-lg font-semibold text-foreground leading-snug">
+                        <h3 className="font-sans text-lg font-bold text-foreground leading-snug">
                           {item.name}
                         </h3>
-                        <p className="text-xs font-medium text-secondary-accent dark:text-accent">
+                        <p className="text-xs font-semibold text-heritage-terracotta">
                           {item.state} ·{' '}
                           {isCustomOnly
                             ? 'Custom Tour Enquiry Opportunity'
@@ -415,7 +415,7 @@ export function DestinationsDirectory() {
             {groupedStates.map((group) => (
               <div key={group.zone} className="space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2.5">
-                  <h3 className="font-display text-2xl font-semibold text-foreground">
+                  <h3 className="font-sans text-2xl font-bold text-foreground">
                     {group.zone}
                   </h3>
                   <Link
@@ -444,9 +444,9 @@ export function DestinationsDirectory() {
                         <div className="space-y-2.5">
                           <div className="flex items-start justify-between gap-2">
                             <div className="space-y-0.5 min-w-0">
-                              <h4 className="font-display text-lg font-semibold text-foreground flex items-center gap-1.5">
+                              <h4 className="font-sans text-lg font-bold text-foreground flex items-center gap-1.5">
                                 <MapPin
-                                  className="h-4 w-4 text-secondary-accent dark:text-accent shrink-0"
+                                  className="h-4 w-4 text-heritage-terracotta shrink-0"
                                   aria-hidden="true"
                                 />
                                 <Link
@@ -456,7 +456,7 @@ export function DestinationsDirectory() {
                                   {dest.name}
                                 </Link>
                               </h4>
-                              <p className="font-devanagari text-xs text-secondary-accent dark:text-accent">
+                              <p className="font-devanagari text-xs font-medium text-heritage-terracotta">
                                 {dest.hindiName}
                               </p>
                             </div>
